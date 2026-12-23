@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<!-- Messages page: conversation list and chat -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Chat with your SkillSwap partners.">
+    <title>Messages | SkillSwap</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- ===== Site header and main navigation ===== -->
+    <header class="site-header">
+        <div class="container">
+            <a href="index.html" class="logo" aria-label="SkillSwap home">
+                <span class="logo-mark">&#8644;</span>
+                <span>Skill<span>Swap</span></span>
+            </a>
+
+            <!-- Menu button, shown on phones only -->
+            <button class="nav-toggle" type="button" aria-label="Open menu" aria-controls="site-nav" aria-expanded="false">&#9776;</button>
+
+            <nav id="site-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="browse.html">Browse Skills</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="messages.html" class="active" aria-current="page">Messages</a>
+            <a href="profile.html">Profile</a>
+            <a href="admin.html">Admin</a>
+            <a href="login.html" class="btn btn-outline btn-small">Log in</a>
+            <a href="register.html" class="btn btn-primary btn-small">Sign up</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== Page content ===== -->
+    <main>
+        <div class="container">
+            <div class="messages-layout">
+                <!-- List of conversations -->
+                <aside class="conversation-list" aria-label="Conversations">
+                    <h2>Messages</h2>
+                    <a href="#" class="conversation active">
+                        <span class="avatar" data-color="purple">SA</span>
+                        <div><strong>Sara Ali</strong><p>See you on Sunday at 6!</p></div>
+                    </a>
+                    <a href="#" class="conversation">
+                        <span class="avatar" data-color="orange">JM</span>
+                        <div><strong>John Miller</strong><p>Is Thursday evening good for you?</p></div>
+                    </a>
+                    <a href="#" class="conversation">
+                        <span class="avatar" data-color="green">KH</span>
+                        <div><strong>Karim Hassan</strong><p>Thanks for the request, I will check my time.</p></div>
+                    </a>
+                </aside>
+
+                <!-- Open conversation -->
+                <section class="chat" aria-label="Chat with Sara Ali">
+                    <div class="chat-header">
+                        <span class="avatar" data-color="purple">SA</span>
+                        <div>
+                            <h3>Sara Ali</h3>
+                            <small class="text-muted">Photoshop &#8644; Video editing</small>
+                        </div>
+                    </div>
+
+                    <div class="chat-body" id="chat-body">
+                        <div class="message">Hi Omar! I accepted your request. Is Sunday at 6 pm good?<time>18:02</time></div>
+                        <div class="message sent">Hi Sara, yes, Sunday works for me. Online?<time>18:05</time></div>
+                        <div class="message">Yes, I will send a video link one hour before.<time>18:06</time></div>
+                        <div class="message sent">Great. Should I install Photoshop first?<time>18:07</time></div>
+                        <div class="message">The free trial is enough. See you on Sunday at 6!<time>18:09</time></div>
+                    </div>
+
+                    <!-- Send a new message -->
+                    <form class="chat-form" id="chat-form">
+                        <label for="message" class="visually-hidden">Type a message</label>
+                        <input type="text" id="message" name="message" placeholder="Type a message..." autocomplete="off">
+                        <button type="submit" class="btn btn-primary">Send</button>
+                    </form>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===== Site footer ===== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>SkillSwap</h4>
+                    <p>Teach what you know, learn what you love. Free skill exchange for everyone.</p>
+                </div>
+                <div>
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="browse.html">Browse Skills</a></li>
+                        <li><a href="register.html">Create account</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Community</h4>
+                    <ul>
+                        <li><a href="index.html#how-it-works">How it works</a></li>
+                        <li><a href="index.html#safety">Safety tips</a></li>
+                        <li><a href="messages.html">Messages</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="footer-bottom">&copy; <span id="year">2026</span> SkillSwap &middot; CNC111 Web Programming Project &middot; E-JUST</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

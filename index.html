@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<!-- Home page: introduction, quick search, how it works and popular skills -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="SkillSwap - exchange skills instead of money.">
+    <title>Home | SkillSwap</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- ===== Site header and main navigation ===== -->
+    <header class="site-header">
+        <div class="container">
+            <a href="index.html" class="logo" aria-label="SkillSwap home">
+                <span class="logo-mark">&#8644;</span>
+                <span>Skill<span>Swap</span></span>
+            </a>
+
+            <!-- Menu button, shown on phones only -->
+            <button class="nav-toggle" type="button" aria-label="Open menu" aria-controls="site-nav" aria-expanded="false">&#9776;</button>
+
+            <nav id="site-nav" aria-label="Main navigation">
+            <a href="index.html" class="active" aria-current="page">Home</a>
+            <a href="browse.html">Browse Skills</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="messages.html">Messages</a>
+            <a href="profile.html">Profile</a>
+            <a href="admin.html">Admin</a>
+            <a href="login.html" class="btn btn-outline btn-small">Log in</a>
+            <a href="register.html" class="btn btn-primary btn-small">Sign up</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== Page content ===== -->
+    <main>
+        <!-- Hero: main message and calls to action -->
+        <section class="hero">
+            <div class="container">
+                <div>
+                    <h1>Teach what you know.<br>Learn what you love.</h1>
+                    <p>SkillSwap connects people who want to exchange skills instead of money. List what you can teach, choose what you want to learn, and meet your perfect partner.</p>
+                    <div class="hero-actions">
+                        <a href="register.html" class="btn btn-light">Join for free</a>
+                        <a href="browse.html" class="btn btn-outline">Browse skills</a>
+                    </div>
+                </div>
+
+                <!-- Illustration of one swap, built with HTML and CSS -->
+                <div class="hero-visual" aria-hidden="true">
+                    <div class="swap-card">
+                        <span class="avatar" data-color="orange">SA</span>
+                        <strong>Sara</strong>
+                        <small>teaches Photoshop</small>
+                    </div>
+                    <span class="swap-arrow">&#8644;</span>
+                    <div class="swap-card">
+                        <span class="avatar" data-color="green">KH</span>
+                        <strong>Karim</strong>
+                        <small>teaches Guitar</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick search: sends the text to the Browse page -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">What do you want to learn?</h2>
+                <p class="section-subtitle">Search hundreds of skills shared by people in your community.</p>
+                <form class="home-search" action="browse.html" method="get" role="search">
+                    <label for="home-q" class="visually-hidden">Search skills</label>
+                    <input type="search" id="home-q" name="q" placeholder="Try &quot;guitar&quot;, &quot;English&quot; or &quot;Photoshop&quot;">
+                    <button type="submit" class="btn btn-primary">Search</button>
+                </form>
+                <div class="categories">
+                    <a href="browse.html?category=languages">Languages</a>
+                    <a href="browse.html?category=design">Design</a>
+                    <a href="browse.html?category=programming">Programming</a>
+                    <a href="browse.html?category=music">Music</a>
+                    <a href="browse.html?category=business">Business</a>
+                    <a href="browse.html?category=lifestyle">Lifestyle</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- How it works: four steps -->
+        <section class="section" id="how-it-works">
+            <div class="container">
+                <h2 class="section-title">How SkillSwap works</h2>
+                <p class="section-subtitle">Four simple steps from sign-up to your first session.</p>
+                <div class="grid grid-4">
+                    <div class="card step-card">
+                        <span class="step-number">1</span>
+                        <h3>Create a profile</h3>
+                        <p>Sign up for free and tell the community about yourself.</p>
+                    </div>
+                    <div class="card step-card">
+                        <span class="step-number">2</span>
+                        <h3>List your skills</h3>
+                        <p>Add the skills you can teach and the ones you want to learn.</p>
+                    </div>
+                    <div class="card step-card">
+                        <span class="step-number">3</span>
+                        <h3>Request a swap</h3>
+                        <p>Find a matching partner and send a swap request.</p>
+                    </div>
+                    <div class="card step-card">
+                        <span class="step-number">4</span>
+                        <h3>Meet and rate</h3>
+                        <p>Hold your session, then rate each other to build trust.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Popular skills -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Popular skills this week</h2>
+                <p class="section-subtitle">Highly rated teachers who are looking for a swap.</p>
+                <div class="grid grid-3">
+                    <!-- Skill card: Adobe Photoshop -->
+                    <article class="card skill-card" data-category="design" data-level="advanced" data-mode="online" data-rating="4.9">
+                        <div class="skill-card-top">
+                            <span class="avatar" data-color="purple">SA</span>
+                            <div>
+                                <h3>Adobe Photoshop</h3>
+                                <small>Sara Ali &middot; Cairo</small>
+                            </div>
+                        </div>
+                        <p>Photo retouching, layers and social media designs from scratch.</p>
+                        <div class="skill-meta">
+                            <span class="badge">Advanced</span>
+                            <span class="badge badge-muted">Online</span>
+                        </div>
+                        <p class="wants">Wants to learn: <strong>Spanish</strong></p>
+                        <div class="skill-card-bottom">
+                            <span><span class="stars" role="img" aria-label="4.9 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 4.9 (32)</span>
+                            <a href="skill-details.html" class="btn btn-primary btn-small">View</a>
+                        </div>
+                    </article>
+
+                    <!-- Skill card: English Conversation -->
+                    <article class="card skill-card" data-category="languages" data-level="expert" data-mode="both" data-rating="4.8">
+                        <div class="skill-card-top">
+                            <span class="avatar" data-color="orange">JM</span>
+                            <div>
+                                <h3>English Conversation</h3>
+                                <small>John Miller &middot; Alexandria</small>
+                            </div>
+                        </div>
+                        <p>Speaking practice for interviews, travel and everyday life.</p>
+                        <div class="skill-meta">
+                            <span class="badge">Expert</span>
+                            <span class="badge badge-muted">Online or in person</span>
+                        </div>
+                        <p class="wants">Wants to learn: <strong>Arabic</strong></p>
+                        <div class="skill-card-bottom">
+                            <span><span class="stars" role="img" aria-label="4.8 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 4.8 (41)</span>
+                            <a href="skill-details.html" class="btn btn-primary btn-small">View</a>
+                        </div>
+                    </article>
+
+                    <!-- Skill card: Guitar for Beginners -->
+                    <article class="card skill-card" data-category="music" data-level="intermediate" data-mode="in-person" data-rating="4.6">
+                        <div class="skill-card-top">
+                            <span class="avatar" data-color="green">KH</span>
+                            <div>
+                                <h3>Guitar for Beginners</h3>
+                                <small>Karim Hassan &middot; Giza</small>
+                            </div>
+                        </div>
+                        <p>Chords, strumming patterns and your first five songs.</p>
+                        <div class="skill-meta">
+                            <span class="badge">Intermediate</span>
+                            <span class="badge badge-muted">In person</span>
+                        </div>
+                        <p class="wants">Wants to learn: <strong>Video editing</strong></p>
+                        <div class="skill-card-bottom">
+                            <span><span class="stars" role="img" aria-label="4.6 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 4.6 (18)</span>
+                            <a href="skill-details.html" class="btn btn-primary btn-small">View</a>
+                        </div>
+                    </article>
+                </div>
+                <p class="text-center mt-3"><a href="browse.html" class="btn btn-outline">See all skills</a></p>
+            </div>
+        </section>
+
+        <!-- Community numbers -->
+        <section class="section">
+            <div class="container">
+                <div class="grid grid-4">
+                    <div class="card stat-card"><strong>1,200+</strong><span>Members</span></div>
+                    <div class="card stat-card"><strong>350+</strong><span>Skills listed</span></div>
+                    <div class="card stat-card"><strong>900+</strong><span>Sessions held</span></div>
+                    <div class="card stat-card"><strong>4.7 / 5</strong><span>Average rating</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trust and safety -->
+        <section class="section" id="safety">
+            <div class="container">
+                <h2 class="section-title">A community you can trust</h2>
+                <p class="section-subtitle">Every review comes from a real session, and our team checks every report.</p>
+                <div class="grid grid-3">
+                    <div class="card">
+                        <h3>Verified members</h3>
+                        <p class="text-muted">Every account confirms its email address before joining a swap.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Honest ratings</h3>
+                        <p class="text-muted">Only partners who completed a session together can rate each other.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Report and block</h3>
+                        <p class="text-muted">Report a problem in one click; admins review reports within 48 hours.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final call to action -->
+        <section class="container">
+            <div class="cta">
+                <h2>Ready to swap your first skill?</h2>
+                <p>It is free, today and always.</p>
+                <a href="register.html" class="btn btn-light mt-1">Create your account</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== Site footer ===== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>SkillSwap</h4>
+                    <p>Teach what you know, learn what you love. Free skill exchange for everyone.</p>
+                </div>
+                <div>
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="browse.html">Browse Skills</a></li>
+                        <li><a href="register.html">Create account</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Community</h4>
+                    <ul>
+                        <li><a href="index.html#how-it-works">How it works</a></li>
+                        <li><a href="index.html#safety">Safety tips</a></li>
+                        <li><a href="messages.html">Messages</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="footer-bottom">&copy; <span id="year">2026</span> SkillSwap &middot; CNC111 Web Programming Project &middot; E-JUST</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

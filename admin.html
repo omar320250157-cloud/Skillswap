@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<!-- Admin Panel: user management and report queue -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="SkillSwap administration: users and reports.">
+    <title>Admin Panel | SkillSwap</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- ===== Site header and main navigation ===== -->
+    <header class="site-header">
+        <div class="container">
+            <a href="index.html" class="logo" aria-label="SkillSwap home">
+                <span class="logo-mark">&#8644;</span>
+                <span>Skill<span>Swap</span></span>
+            </a>
+
+            <!-- Menu button, shown on phones only -->
+            <button class="nav-toggle" type="button" aria-label="Open menu" aria-controls="site-nav" aria-expanded="false">&#9776;</button>
+
+            <nav id="site-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="browse.html">Browse Skills</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="messages.html">Messages</a>
+            <a href="profile.html">Profile</a>
+            <a href="admin.html" class="active" aria-current="page">Admin</a>
+            <a href="login.html" class="btn btn-outline btn-small">Log in</a>
+            <a href="register.html" class="btn btn-primary btn-small">Sign up</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== Page content ===== -->
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h1>Admin panel</h1>
+                <p>Manage members and handle reports from the community.</p>
+            </div>
+        </section>
+
+        <div class="container section">
+            <!-- Site numbers -->
+            <div class="grid grid-4">
+                <div class="card stat-card"><strong>1,214</strong><span>Members</span></div>
+                <div class="card stat-card"><strong>356</strong><span>Skills listed</span></div>
+                <div class="card stat-card"><strong>27</strong><span>Sessions today</span></div>
+                <div class="card stat-card"><strong>2</strong><span>Open reports</span></div>
+            </div>
+
+            <div class="card mt-3" data-tabs>
+                <div class="tabs" role="tablist">
+                    <button type="button" class="tab-button active" role="tab" aria-selected="true" data-target="users">Users</button>
+                    <button type="button" class="tab-button" role="tab" aria-selected="false" data-target="reports">Reports</button>
+                </div>
+
+                <!-- Users table -->
+                <div class="tab-panel active" id="users" role="tabpanel">
+                    <div class="admin-tools">
+                        <label for="user-search" class="visually-hidden">Search users</label>
+                        <input type="search" id="user-search" placeholder="Search by name or email">
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="data-table" id="users-table">
+                            <thead>
+                                <tr><th>Name</th><th>Email</th><th>Joined</th><th>Sessions</th><th>Status</th><th>Action</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Sara Ali</td><td>sara.ali@example.com</td><td>Mar 2025</td><td>54</td><td><span class="badge badge-success status">Active</span></td><td><button type="button" class="btn btn-outline btn-small toggle-user">Suspend</button></td></tr>
+                                <tr><td>John Miller</td><td>john.m@example.com</td><td>Jun 2025</td><td>41</td><td><span class="badge badge-success status">Active</span></td><td><button type="button" class="btn btn-outline btn-small toggle-user">Suspend</button></td></tr>
+                                <tr><td>Karim Hassan</td><td>karim.h@example.com</td><td>Jan 2026</td><td>18</td><td><span class="badge badge-success status">Active</span></td><td><button type="button" class="btn btn-outline btn-small toggle-user">Suspend</button></td></tr>
+                                <tr><td>Spam Account</td><td>free.money@example.com</td><td>Nov 2026</td><td>0</td><td><span class="badge badge-danger status">Suspended</span></td><td><button type="button" class="btn btn-outline btn-small toggle-user">Restore</button></td></tr>
+                                <tr><td>Hana Emad</td><td>hana.e@example.com</td><td>Aug 2026</td><td>7</td><td><span class="badge badge-success status">Active</span></td><td><button type="button" class="btn btn-outline btn-small toggle-user">Suspend</button></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Reports queue -->
+                <div class="tab-panel" id="reports" role="tabpanel">
+                    <div class="card report-item mb-2">
+                        <div class="panel-header">
+                            <h3>No-show: Hana Emad</h3>
+                            <span class="badge badge-warning status">Open</span>
+                        </div>
+                        <p class="text-muted">Reported by Omar &middot; "My partner did not join the session on 30 October."</p>
+                        <button type="button" class="btn btn-success btn-small resolve-report">Mark as resolved</button>
+                    </div>
+                    <div class="card report-item">
+                        <div class="panel-header">
+                            <h3>Spam messages: Spam Account</h3>
+                            <span class="badge badge-warning status">Open</span>
+                        </div>
+                        <p class="text-muted">Reported by Sara Ali &middot; "This account sends links asking for money."</p>
+                        <button type="button" class="btn btn-success btn-small resolve-report">Mark as resolved</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===== Site footer ===== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>SkillSwap</h4>
+                    <p>Teach what you know, learn what you love. Free skill exchange for everyone.</p>
+                </div>
+                <div>
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="browse.html">Browse Skills</a></li>
+                        <li><a href="register.html">Create account</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Community</h4>
+                    <ul>
+                        <li><a href="index.html#how-it-works">How it works</a></li>
+                        <li><a href="index.html#safety">Safety tips</a></li>
+                        <li><a href="messages.html">Messages</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="footer-bottom">&copy; <span id="year">2026</span> SkillSwap &middot; CNC111 Web Programming Project &middot; E-JUST</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

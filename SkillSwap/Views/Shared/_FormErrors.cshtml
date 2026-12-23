@@ -1,0 +1,15 @@
+@* Message box of a form. Shows the server errors; main.js reuses it for the client checks.
+   The model is the prefix of the form fields, or an empty string. *@
+@model string
+@{
+    var errors = ViewData.ModelState
+        .Where(entry => entry.Key.StartsWith(Model))
+        .SelectMany(entry => entry.Value!.Errors)
+        .Select(error => error.ErrorMessage).ToList();
+}
+<div class="form-message @(errors.Count > 0 ? "error" : "")" role="alert">
+    @foreach (var error in errors)
+    {
+        <div>@error</div>
+    }
+</div>

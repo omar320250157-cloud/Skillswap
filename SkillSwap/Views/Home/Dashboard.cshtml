@@ -1,0 +1,68 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+    ViewData["Description"] = "Your SkillSwap dashboard.";
+    ViewData["Section"] = "Dashboard";
+}
+<div class="container dashboard-layout">
+    <partial name="_Sidebar" model='"Overview"' />
+
+    <section>
+        <div class="panel-header">
+            <div>
+                <h1>Hello, @Model.FirstName</h1>
+                <p class="text-muted">Here is what is happening with your swaps.</p>
+            </div>
+            <a asp-controller="Skills" asp-action="Index" class="btn btn-primary">Find a partner</a>
+        </div>
+
+        <!-- Summary numbers -->
+        <div class="grid grid-4">
+            <div class="card stat-card"><strong>@Model.SkillsOffered</strong><span>Skills offered</span></div>
+            <div class="card stat-card"><strong>@Model.NewRequests</strong><span>New requests</span></div>
+            <div class="card stat-card"><strong>@Model.UpcomingSessions</strong><span>Upcoming @(Model.UpcomingSessions == 1 ? "session" : "sessions")</span></div>
+            <div class="card stat-card"><strong>@Model.RatingText</strong><span>Your rating</span></div>
+        </div>
+
+        <!-- Next session -->
+        <div class="card panel mt-3">
+            <h2>Next session</h2>
+            @if (Model.NextSession is { } next)
+            {
+                <div class="list-item">
+                    <span class="avatar" data-color="@next.Partner.AvatarColor">@DisplayText.Initials(next.Partner.FullName)</span>
+                    <div class="list-item-body">
+                        <h3>@next.Learns &#8644; @next.Teaches with @next.Partner.FullName</h3>
+                        <p>@DisplayText.LongDate(next.ScheduledAt) &#183; @DisplayText.Time(next.ScheduledAt) &#183; @DisplayText.For(next.Mode)</p>
+                    </div>
+                    <a asp-controller="Sessions" asp-action="Index" class="btn btn-outline btn-small">View</a>
+                </div>
+            }
+            else
+            {
+                <p class="text-muted">You have no upcoming session yet. Send a swap request to plan one.</p>
+            }
+        </div>
+
+        <!-- Suggested partners from the matching system -->
+        <div class="card panel">
+            <h2>Suggested partners</h2>
+            <p class="text-muted">These people teach what you want. The best matches also want what you teach.</p>
+            @foreach (var partner in Model.Partners)
+            {
+                <div class="list-item">
+                    <span class="avatar" data-color="@partner.User.AvatarColor">@DisplayText.Initials(partner.User.FullName)</span>
+                    <div class="list-item-body">
+                        <h3>@partner.User.FullName <span class="badge badge-success">@partner.Match% match</span></h3>
+                        <p>Teaches @partner.Teaches &#183; wants to learn @partner.WantsToLearn</p>
+                    </div>
+                    <a asp-controller="Skills" asp-action="Details" asp-route-id="@partner.UserSkillId" class="btn btn-primary btn-small">View</a>
+                </div>
+            }
+            @if (Model.Partners.Count == 0)
+            {
+                <p>No match yet. <a asp-controller="Skills" asp-action="Mine">Add the skills you want to learn</a> to get suggestions.</p>
+            }
+        </div>
+    </section>
+</div>

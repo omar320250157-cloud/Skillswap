@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<!-- Request Swap page: form to propose a skill exchange -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Send a skill swap request.">
+    <title>Request Swap | SkillSwap</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- ===== Site header and main navigation ===== -->
+    <header class="site-header">
+        <div class="container">
+            <a href="index.html" class="logo" aria-label="SkillSwap home">
+                <span class="logo-mark">&#8644;</span>
+                <span>Skill<span>Swap</span></span>
+            </a>
+
+            <!-- Menu button, shown on phones only -->
+            <button class="nav-toggle" type="button" aria-label="Open menu" aria-controls="site-nav" aria-expanded="false">&#9776;</button>
+
+            <nav id="site-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="browse.html" class="active" aria-current="page">Browse Skills</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="messages.html">Messages</a>
+            <a href="profile.html">Profile</a>
+            <a href="admin.html">Admin</a>
+            <a href="login.html" class="btn btn-outline btn-small">Log in</a>
+            <a href="register.html" class="btn btn-primary btn-small">Sign up</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== Page content ===== -->
+    <main>
+        <section class="form-page">
+            <div class="card form-card">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <a href="browse.html">Browse Skills</a><a href="skill-details.html">Adobe Photoshop</a><a href="request-swap.html" aria-current="page">Request Swap</a>
+                </nav>
+                <h1>Request a swap</h1>
+                <p>You are asking <strong>Sara Ali</strong> to teach you <strong>Adobe Photoshop</strong>.</p>
+
+                <!-- Swap request form -->
+                <form id="swap-form" novalidate>
+                    <div class="form-message" role="alert"></div>
+
+                    <div class="form-group">
+                        <label for="offer">Skill you will teach in return</label>
+                        <select id="offer" name="offer" required>
+                            <option value="">Choose one of your skills</option>
+                            <option>Spanish (intermediate)</option>
+                            <option>Video editing (advanced)</option>
+                            <option>Python programming (beginner)</option>
+                        </select>
+                    </div>
+
+                    <fieldset>
+                        <legend>Session type</legend>
+                        <label class="checkbox"><input type="radio" name="mode" value="online" checked> Online (video call)</label>
+                        <label class="checkbox"><input type="radio" name="mode" value="in-person"> In person</label>
+                    </fieldset>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="date">Proposed date</label>
+                            <input type="date" id="date" name="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="time">Proposed time</label>
+                            <input type="time" id="time" name="time" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="note">Message to Sara</label>
+                        <textarea id="note" name="note" placeholder="Say hello and tell Sara what you hope to learn"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">Send request</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== Site footer ===== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>SkillSwap</h4>
+                    <p>Teach what you know, learn what you love. Free skill exchange for everyone.</p>
+                </div>
+                <div>
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="browse.html">Browse Skills</a></li>
+                        <li><a href="register.html">Create account</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Community</h4>
+                    <ul>
+                        <li><a href="index.html#how-it-works">How it works</a></li>
+                        <li><a href="index.html#safety">Safety tips</a></li>
+                        <li><a href="messages.html">Messages</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="footer-bottom">&copy; <span id="year">2026</span> SkillSwap &middot; CNC111 Web Programming Project &middot; E-JUST</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

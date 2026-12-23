@@ -1,0 +1,101 @@
+@{
+    // Highlights the menu link of the current section
+    string? Active(string section) => (string?)ViewData["Section"] == section ? "active" : null;
+    string? Current(string section) => (string?)ViewData["Section"] == section ? "page" : null;
+    var isLoggedIn = User.Identity?.IsAuthenticated == true;
+}
+<!DOCTYPE html>
+<html lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="@ViewData["Description"]" />
+    <title>@ViewData["Title"] | SkillSwap</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true" />
+</head>
+<body>
+    <!-- ===== Site header and main navigation ===== -->
+    <header class="site-header">
+        <div class="container">
+            <a asp-controller="Home" asp-action="Index" class="logo" aria-label="SkillSwap home">
+                <span class="logo-mark">&#8644;</span>
+                <span>Skill<span>Swap</span></span>
+            </a>
+
+            <!-- Menu button, shown on phones only -->
+            <button class="nav-toggle" type="button" aria-label="Open menu" aria-controls="site-nav" aria-expanded="false">&#9776;</button>
+
+            <nav id="site-nav" aria-label="Main navigation">
+                <a asp-controller="Home" asp-action="Index" class="@Active("Home")" aria-current="@Current("Home")">Home</a>
+                <a asp-controller="Skills" asp-action="Index" class="@Active("Browse")" aria-current="@Current("Browse")">Browse Skills</a>
+                @if (isLoggedIn)
+                {
+                    <a asp-controller="Home" asp-action="Dashboard" class="@Active("Dashboard")" aria-current="@Current("Dashboard")">Dashboard</a>
+                    <a asp-controller="Messages" asp-action="Index" class="@Active("Messages")" aria-current="@Current("Messages")">Messages</a>
+                    <a asp-controller="Profile" asp-action="Index" asp-route-id="" class="@Active("Profile")" aria-current="@Current("Profile")">Profile</a>
+                    @if (User.IsInRole(nameof(UserRole.Admin)))
+                    {
+                        <a asp-controller="Admin" asp-action="Index" class="@Active("Admin")" aria-current="@Current("Admin")">Admin</a>
+                    }
+                    <form asp-controller="Account" asp-action="Logout" method="post">
+                        <button type="submit" class="btn btn-outline btn-small btn-block">Log out</button>
+                    </form>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Login" class="btn btn-outline btn-small">Log in</a>
+                    <a asp-controller="Account" asp-action="Register" class="btn btn-primary btn-small">Sign up</a>
+                }
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== Page content ===== -->
+    <main>
+        @if (TempData["Success"] is string success)
+        {
+            <div class="container mt-2">
+                <div class="form-message success" role="status">@success</div>
+            </div>
+        }
+        @RenderBody()
+    </main>
+
+    <!-- ===== Site footer ===== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>SkillSwap</h4>
+                    <p>Teach what you know, learn what you love. Free skill exchange for everyone.</p>
+                </div>
+                <div>
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a asp-controller="Skills" asp-action="Index">Browse Skills</a></li>
+                        @if (!isLoggedIn)
+                        {
+                            <li><a asp-controller="Account" asp-action="Register">Create account</a></li>
+                        }
+                        <li><a asp-controller="Home" asp-action="Dashboard">Dashboard</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Community</h4>
+                    <ul>
+                        <li><a asp-controller="Home" asp-action="Index" asp-fragment="how-it-works">How it works</a></li>
+                        <li><a asp-controller="Home" asp-action="Index" asp-fragment="safety">Safety tips</a></li>
+                        <li><a asp-controller="Messages" asp-action="Index">Messages</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="footer-bottom">&#169; @DateTime.Now.Year SkillSwap &#183; CNC111 Web Programming Project &#183; E-JUST</p>
+        </div>
+    </footer>
+
+    <!-- Anti-forgery token used by the fetch() calls in main.js -->
+    <div id="ajax-token">@Html.AntiForgeryToken()</div>
+    <script src="~/js/main.js" asp-append-version="true"></script>
+</body>
+</html>

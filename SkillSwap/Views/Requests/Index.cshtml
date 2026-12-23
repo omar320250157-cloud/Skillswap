@@ -1,0 +1,90 @@
+@model RequestsViewModel
+@{
+    ViewData["Title"] = "Requests";
+    ViewData["Description"] = "Incoming and outgoing swap requests.";
+    ViewData["Section"] = "Dashboard";
+
+    // Opened with ?tab=outgoing after a new request was sent
+    var showOutgoing = Context.Request.Query["tab"] == "outgoing";
+    var pendingIn = Model.Incoming.Count(r => r.Status == RequestStatus.Pending);
+    var pendingOut = Model.Outgoing.Count(r => r.Status == RequestStatus.Pending);
+
+    string BadgeClass(RequestStatus status) => status switch
+    {
+        RequestStatus.Pending => "badge-warning",
+        RequestStatus.Accepted => "badge-success",
+        RequestStatus.Declined => "badge-danger",
+        _ => "badge-muted"
+    };
+}
+<div class="container dashboard-layout">
+    <partial name="_Sidebar" model='"Requests"' />
+
+    <section>
+        <div class="panel-header">
+            <h1>Swap requests</h1>
+        </div>
+
+        <!-- Tabs: incoming and outgoing requests; the number counts the pending ones -->
+        <div class="card" id="requests" data-tabs="requests">
+            <div class="form-message" role="alert"></div>
+            <div class="tabs" role="tablist">
+                <button type="button" id="incoming-tab" class="tab-button @(showOutgoing ? "" : "active")" role="tab" aria-selected="@(showOutgoing ? "false" : "true")" aria-controls="incoming" data-target="incoming">Incoming (<span class="pending-count">@pendingIn</span>)</button>
+                <button type="button" id="outgoing-tab" class="tab-button @(showOutgoing ? "active" : "")" role="tab" aria-selected="@(showOutgoing ? "true" : "false")" aria-controls="outgoing" data-target="outgoing">Outgoing (<span class="pending-count">@pendingOut</span>)</button>
+            </div>
+
+            <div class="tab-panel @(showOutgoing ? "" : "active")" id="incoming" role="tabpanel" aria-labelledby="incoming-tab">
+                @foreach (var item in Model.Incoming)
+                {
+                    <div class="list-item">
+                        <span class="avatar" data-color="@item.Sender.AvatarColor">@DisplayText.Initials(item.Sender.FullName)</span>
+                        <div class="list-item-body">
+                            <h3><a asp-controller="Profile" asp-action="Index" asp-route-id="@item.SenderId">@item.Sender.FullName</a> wants to learn @item.SkillWanted.Name</h3>
+                            <p>Offers @item.SkillOffered.Name &#183; @DisplayText.ShortDateTime(item.ProposedAt) &#183; @DisplayText.For(item.Mode)</p>
+                            @if (item.Note != null)
+                            {
+                                <p>&#8220;@item.Note&#8221;</p>
+                            }
+                        </div>
+                        <span class="badge @BadgeClass(item.Status) status">@item.Status</span>
+                        @if (item.Status == RequestStatus.Pending)
+                        {
+                            <div class="list-actions">
+                                <button type="button" class="btn btn-success btn-small" data-action-url="@Url.Action("Accept", new { id = item.Id })">Accept</button>
+                                <button type="button" class="btn btn-danger btn-small" data-action-url="@Url.Action("Decline", new { id = item.Id })">Decline</button>
+                            </div>
+                        }
+                    </div>
+                }
+                @if (Model.Incoming.Count == 0)
+                {
+                    <p class="text-muted">Nobody has sent you a request yet.</p>
+                }
+            </div>
+
+            <div class="tab-panel @(showOutgoing ? "active" : "")" id="outgoing" role="tabpanel" aria-labelledby="outgoing-tab">
+                @foreach (var item in Model.Outgoing)
+                {
+                    <div class="list-item">
+                        <span class="avatar" data-color="@item.Receiver.AvatarColor">@DisplayText.Initials(item.Receiver.FullName)</span>
+                        <div class="list-item-body">
+                            <h3>You asked <a asp-controller="Profile" asp-action="Index" asp-route-id="@item.ReceiverId">@item.Receiver.FullName</a> for @item.SkillWanted.Name</h3>
+                            <p>You offer @item.SkillOffered.Name &#183; @DisplayText.ShortDateTime(item.ProposedAt) &#183; @DisplayText.For(item.Mode)</p>
+                        </div>
+                        <span class="badge @BadgeClass(item.Status) status">@item.Status</span>
+                        @if (item.Status == RequestStatus.Pending)
+                        {
+                            <div class="list-actions">
+                                <button type="button" class="btn btn-outline btn-small" data-action-url="@Url.Action("Cancel", new { id = item.Id })">Cancel request</button>
+                            </div>
+                        }
+                    </div>
+                }
+                @if (Model.Outgoing.Count == 0)
+                {
+                    <p>You have not sent a request yet. <a asp-controller="Skills" asp-action="Index">Browse skills</a> to find a partner.</p>
+                }
+            </div>
+        </div>
+    </section>
+</div>

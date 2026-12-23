@@ -1,0 +1,92 @@
+@model BrowseViewModel
+@{
+    ViewData["Title"] = "Browse Skills";
+    ViewData["Description"] = "Search and filter skills offered by the SkillSwap community.";
+    ViewData["Section"] = "Browse";
+    var filter = Model.Filter;
+
+    // Fixed options; the current filter is selected when the page opens
+    var categories = Enum.GetNames<SkillCategory>().Select(c => new SelectListItem(c, c.ToLower()));
+    var levels = Enum.GetNames<SkillLevel>().Select(l => new SelectListItem(l, l.ToLower()));
+    var modes = new[] { new SelectListItem("Online", "online"), new SelectListItem("In person", "in-person") };
+    var ratings = new[] { new SelectListItem("4 stars and up", "4"), new SelectListItem("4.5 stars and up", "4.5") };
+}
+@using Microsoft.AspNetCore.Mvc.Rendering
+<section class="page-header">
+    <div class="container">
+        <h1>Browse skills</h1>
+        <p>Search by name, then narrow the list with the filters.</p>
+    </div>
+</section>
+
+<div class="container section">
+    <div class="browse-layout">
+
+        <!-- Filters (left column). main.js sends them with fetch(). -->
+        <aside class="card filters" aria-label="Filters">
+            <h2>Filters</h2>
+            <form id="filter-form" asp-action="Index" method="get" role="search" data-search-url="@Url.Action("Search")">
+                <div class="form-group">
+                    <label for="search">Search</label>
+                    <input type="search" id="search" name="q" value="@filter.Q" placeholder="Skill, teacher or city" />
+                </div>
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" name="category">
+                        <option value="">All categories</option>
+                        @foreach (var item in categories)
+                        {
+                            <option value="@item.Value" selected="@(item.Value == filter.Category?.ToLower())">@item.Text</option>
+                        }
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="level">Teacher level</label>
+                    <select id="level" name="level">
+                        <option value="">Any level</option>
+                        @foreach (var item in levels)
+                        {
+                            <option value="@item.Value" selected="@(item.Value == filter.Level?.ToLower())">@item.Text</option>
+                        }
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="mode">Session type</label>
+                    <select id="mode" name="mode">
+                        <option value="">Online or in person</option>
+                        @foreach (var item in modes)
+                        {
+                            <option value="@item.Value" selected="@(item.Value == filter.Mode)">@item.Text</option>
+                        }
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="rating">Minimum rating</label>
+                    <select id="rating" name="rating">
+                        <option value="0">Any rating</option>
+                        @foreach (var item in ratings)
+                        {
+                            <option value="@item.Value" selected="@(item.Value == filter.Rating.ToString())">@item.Text</option>
+                        }
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Apply filters</button>
+                <button type="button" id="clear-filters" class="btn btn-outline btn-block mt-1">Clear filters</button>
+            </form>
+        </aside>
+
+        <!-- Results (right column) -->
+        <section aria-label="Results">
+            <div class="results-bar">
+                <span id="result-count" aria-live="polite">@Model.Skills.Count @(Model.Skills.Count == 1 ? "skill" : "skills") found</span>
+            </div>
+            <div class="grid grid-3" id="skill-grid">
+                @foreach (var skill in Model.Skills)
+                {
+                    <partial name="_SkillCard" model="skill" />
+                }
+            </div>
+            <p id="no-results" class="no-results @(Model.Skills.Count == 0 ? "show" : "")">No skills match your search. Try clearing a filter.</p>
+        </section>
+    </div>
+</div>

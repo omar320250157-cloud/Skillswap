@@ -1,0 +1,21 @@
+@model SkillCardViewModel
+@* The same card is built by createSkillCard() in main.js *@
+<article class="card skill-card">
+    <div class="skill-card-top">
+        <span class="avatar" data-color="@Model.Color">@Model.Initials</span>
+        <div>
+            <h3>@Model.Name</h3>
+            <small>@Model.Teacher &#183; @Model.City</small>
+        </div>
+    </div>
+    <p>@Model.Summary</p>
+    <div class="skill-meta">
+        <span class="badge">@Model.Level</span>
+        <span class="badge badge-muted">@Model.Mode</span>
+    </div>
+    <p class="wants">Wants to learn: <strong>@Model.Wants</strong></p>
+    <div class="skill-card-bottom">
+        <span><span class="stars" role="img" aria-label="@Model.RatingText out of 5">@Model.Stars</span> @Model.RatingText (@Model.ReviewCount)</span>
+        <a asp-controller="Skills" asp-action="Details" asp-route-id="@Model.Id" class="btn btn-primary btn-small">View</a>
+    </div>
+</article>

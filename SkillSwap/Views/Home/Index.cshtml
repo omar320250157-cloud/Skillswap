@@ -1,0 +1,154 @@
+@model HomeViewModel
+@{
+    ViewData["Title"] = "Home";
+    ViewData["Description"] = "SkillSwap - exchange skills instead of money.";
+    ViewData["Section"] = "Home";
+    var isLoggedIn = User.Identity?.IsAuthenticated == true;
+}
+<!-- Hero: main message and calls to action -->
+<section class="hero">
+    <div class="container">
+        <div>
+            <h1>Teach what you know.<br />Learn what you love.</h1>
+            <p>SkillSwap connects people who want to exchange skills instead of money. List what you can teach, choose what you want to learn, and meet your perfect partner.</p>
+            <div class="hero-actions">
+                @if (isLoggedIn)
+                {
+                    <a asp-action="Dashboard" class="btn btn-light">Go to my dashboard</a>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Register" class="btn btn-light">Join for free</a>
+                }
+                <a asp-controller="Skills" asp-action="Index" class="btn btn-outline">Browse skills</a>
+            </div>
+        </div>
+
+        <!-- Illustration of one swap, built with HTML and CSS -->
+        <div class="hero-visual" aria-hidden="true">
+            <div class="swap-card">
+                <span class="avatar" data-color="orange">SA</span>
+                <strong>Sara</strong>
+                <small>teaches Photoshop</small>
+            </div>
+            <span class="swap-arrow">&#8644;</span>
+            <div class="swap-card">
+                <span class="avatar" data-color="green">KH</span>
+                <strong>Karim</strong>
+                <small>teaches Guitar</small>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quick search: opens the Browse page already filtered -->
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">What do you want to learn?</h2>
+        <p class="section-subtitle">Search the skills shared by people in your community.</p>
+        <form class="home-search" asp-controller="Skills" asp-action="Index" method="get" role="search">
+            <label for="home-q" class="visually-hidden">Search skills</label>
+            <!-- The suggestions are loaded as XML by main.js -->
+            <input type="search" id="home-q" name="q" list="skill-names" autocomplete="off" placeholder="Try &#34;guitar&#34;, &#34;English&#34; or &#34;Photoshop&#34;" />
+            <datalist id="skill-names" data-catalog-url="@Url.Action("Catalog", "Skills")"></datalist>
+            <button type="submit" class="btn btn-primary">Search</button>
+        </form>
+        <div class="categories">
+            @foreach (var category in Enum.GetNames<SkillCategory>())
+            {
+                <a asp-controller="Skills" asp-action="Index" asp-route-category="@category.ToLower()">@category</a>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- How it works: four steps -->
+<section class="section" id="how-it-works">
+    <div class="container">
+        <h2 class="section-title">How SkillSwap works</h2>
+        <p class="section-subtitle">Four simple steps from sign-up to your first session.</p>
+        <div class="grid grid-4">
+            <div class="card step-card">
+                <span class="step-number">1</span>
+                <h3>Create a profile</h3>
+                <p>Sign up for free and tell the community about yourself.</p>
+            </div>
+            <div class="card step-card">
+                <span class="step-number">2</span>
+                <h3>List your skills</h3>
+                <p>Add the skills you can teach and the ones you want to learn.</p>
+            </div>
+            <div class="card step-card">
+                <span class="step-number">3</span>
+                <h3>Request a swap</h3>
+                <p>Find a matching partner and send a swap request.</p>
+            </div>
+            <div class="card step-card">
+                <span class="step-number">4</span>
+                <h3>Meet and rate</h3>
+                <p>Hold your session, then rate each other to build trust.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Popular skills: the best rated teachers in the database -->
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">Popular skills</h2>
+        <p class="section-subtitle">Highly rated teachers who are looking for a swap.</p>
+        <div class="grid grid-3">
+            @foreach (var skill in Model.PopularSkills)
+            {
+                <partial name="_SkillCard" model="skill" />
+            }
+        </div>
+        <p class="text-center mt-3"><a asp-controller="Skills" asp-action="Index" class="btn btn-outline">See all skills</a></p>
+    </div>
+</section>
+
+<!-- Community numbers, counted in the database -->
+<section class="section">
+    <div class="container">
+        <div class="grid grid-4">
+            <div class="card stat-card"><strong>@Model.Members</strong><span>Members</span></div>
+            <div class="card stat-card"><strong>@Model.SkillsListed</strong><span>Skills listed</span></div>
+            <div class="card stat-card"><strong>@Model.SessionsHeld</strong><span>Sessions held</span></div>
+            <div class="card stat-card"><strong>@DisplayText.Number(Model.AverageRating) / 5</strong><span>Average rating</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- Trust and safety -->
+<section class="section" id="safety">
+    <div class="container">
+        <h2 class="section-title">A community you can trust</h2>
+        <p class="section-subtitle">Every review comes from a real session, and our team checks every report.</p>
+        <div class="grid grid-3">
+            <div class="card">
+                <h3>Protected accounts</h3>
+                <p class="text-muted">Passwords are stored as secure hashes, and only members can send requests and messages.</p>
+            </div>
+            <div class="card">
+                <h3>Honest ratings</h3>
+                <p class="text-muted">Only partners who completed a session together can rate each other.</p>
+            </div>
+            <div class="card">
+                <h3>Report a problem</h3>
+                <p class="text-muted">Report a member from their profile; an administrator reviews it and can suspend the account.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+@if (!isLoggedIn)
+{
+    <!-- Final call to action -->
+    <section class="container">
+        <div class="cta">
+            <h2>Ready to swap your first skill?</h2>
+            <p>It is free, today and always.</p>
+            <a asp-controller="Account" asp-action="Register" class="btn btn-light mt-1">Create your account</a>
+        </div>
+    </section>
+}

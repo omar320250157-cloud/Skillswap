@@ -1,0 +1,145 @@
+@model SessionsViewModel
+@{
+    ViewData["Title"] = "Sessions";
+    ViewData["Description"] = "Upcoming and past skill swap sessions.";
+    ViewData["Section"] = "Dashboard";
+
+    // Opened with ?rate=5 after a session was closed
+    var showPast = Context.Request.Query.ContainsKey("rate");
+}
+<div class="container dashboard-layout">
+    <partial name="_Sidebar" model='"Sessions"' />
+
+    <section>
+        <div class="panel-header">
+            <h1>Sessions</h1>
+        </div>
+
+        <!-- Tabs: upcoming and past sessions -->
+        <div class="card" data-tabs="sessions">
+            <div class="tabs" role="tablist">
+                <button type="button" id="upcoming-tab" class="tab-button @(showPast ? "" : "active")" role="tab" aria-selected="@(showPast ? "false" : "true")" aria-controls="upcoming" data-target="upcoming">Upcoming</button>
+                <button type="button" id="past-tab" class="tab-button @(showPast ? "active" : "")" role="tab" aria-selected="@(showPast ? "true" : "false")" aria-controls="past" data-target="past">Past</button>
+            </div>
+
+            <div class="tab-panel @(showPast ? "" : "active")" id="upcoming" role="tabpanel" aria-labelledby="upcoming-tab">
+                @if (Model.Upcoming.Count == 0)
+                {
+                    <p class="text-muted">You have no upcoming sessions.</p>
+                }
+                else
+                {
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr><th>Partner</th><th>Swap</th><th>Date</th><th>Type</th><th>Status</th></tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.Upcoming)
+                                {
+                                    <tr>
+                                        <td>@item.Partner.FullName</td>
+                                        <td>@item.Learns &#8644; @item.Teaches</td>
+                                        <td>@DisplayText.ShortDateTime(item.ScheduledAt)</td>
+                                        <td>@DisplayText.For(item.Mode)</td>
+                                        <td>
+                                            @if (item.HasStarted)
+                                            {
+                                                <!-- The time has passed: did the session take place? -->
+                                                <form asp-action="Close" asp-route-id="@item.Id" method="post" class="list-actions">
+                                                    <button type="submit" name="status" value="Completed" class="btn btn-success btn-small">Mark complete</button>
+                                                    <button type="submit" name="status" value="NoShow" class="btn btn-outline btn-small">No-show</button>
+                                                </form>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge badge-success">Confirmed</span>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+
+            <div class="tab-panel @(showPast ? "active" : "")" id="past" role="tabpanel" aria-labelledby="past-tab">
+                @if (Model.Past.Count == 0)
+                {
+                    <p class="text-muted">Your finished sessions will appear here.</p>
+                }
+                else
+                {
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr><th>Partner</th><th>Swap</th><th>Date</th><th>Status</th><th>Your rating</th></tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.Past)
+                                {
+                                    <tr>
+                                        <td>@item.Partner.FullName</td>
+                                        <td>@item.Learns &#8644; @item.Teaches</td>
+                                        <td>@DisplayText.ShortDateTime(item.ScheduledAt)</td>
+                                        <td>
+                                            @if (item.Status == SessionStatus.Completed)
+                                            {
+                                                <span class="badge badge-success">Completed</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge badge-danger">No-show</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (item.CanRate)
+                                            {
+                                                <a asp-action="Index" asp-route-rate="@item.Id" asp-fragment="rate">Rate now</a>
+                                            }
+                                            else if (item.RatedByMe)
+                                            {
+                                                <span class="text-muted">Rated</span>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Rate a completed session -->
+        <div class="card mt-3" id="rate">
+            <h2>Rate your last session</h2>
+            @if (Model.ToRate is { } session)
+            {
+                <p class="text-muted">How was your @session.Learns session with @session.Partner.FullName?</p>
+                <form id="rating-form" asp-action="Rate" method="post" novalidate="novalidate">
+                    <partial name="_FormErrors" model='""' />
+                    <input type="hidden" name="SessionId" value="@Model.Form.SessionId" />
+                    <!-- Stars are listed 5 to 1; CSS shows them left to right -->
+                    <div class="star-rating" role="radiogroup" aria-label="Star rating">
+                        @for (var star = 5; star >= 1; star--)
+                        {
+                            <input type="radio" id="star@(star)" name="Stars" value="@star" checked="@(Model.Form.Stars == star)" /><label for="star@(star)" title="@star @(star == 1 ? "star" : "stars")">&#9733;</label>
+                        }
+                    </div>
+                    <div class="form-group mt-2">
+                        <label for="Review">Your review (optional)</label>
+                        <textarea id="Review" name="Review" maxlength="600" placeholder="What went well? What could be better?">@Model.Form.Review</textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit rating</button>
+                </form>
+            }
+            else
+            {
+                <partial name="_FormErrors" model='""' />
+                <p class="text-muted">There is no completed session waiting for your rating.</p>
+            }
+        </div>
+    </section>
+</div>

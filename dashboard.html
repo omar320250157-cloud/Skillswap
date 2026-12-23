@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<!-- Dashboard overview: summary, next session and suggested partners -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Your SkillSwap dashboard.">
+    <title>Dashboard | SkillSwap</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- ===== Site header and main navigation ===== -->
+    <header class="site-header">
+        <div class="container">
+            <a href="index.html" class="logo" aria-label="SkillSwap home">
+                <span class="logo-mark">&#8644;</span>
+                <span>Skill<span>Swap</span></span>
+            </a>
+
+            <!-- Menu button, shown on phones only -->
+            <button class="nav-toggle" type="button" aria-label="Open menu" aria-controls="site-nav" aria-expanded="false">&#9776;</button>
+
+            <nav id="site-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="browse.html">Browse Skills</a>
+            <a href="dashboard.html" class="active" aria-current="page">Dashboard</a>
+            <a href="messages.html">Messages</a>
+            <a href="profile.html">Profile</a>
+            <a href="admin.html">Admin</a>
+            <a href="login.html" class="btn btn-outline btn-small">Log in</a>
+            <a href="register.html" class="btn btn-primary btn-small">Sign up</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== Page content ===== -->
+    <main>
+        <div class="container dashboard-layout">
+            <!-- Dashboard side menu -->
+            <aside class="sidebar" aria-label="Dashboard menu">
+                <a href="dashboard.html" class="active" aria-current="page">Overview</a>
+                <a href="my-skills.html">My Skills</a>
+                <a href="requests.html">Requests</a>
+                <a href="sessions.html">Sessions</a>
+                <a href="profile.html">My Profile</a>
+            </aside>
+
+            <section>
+                <div class="panel-header">
+                    <div>
+                        <h1>Hello, Omar</h1>
+                        <p class="text-muted">Here is what is happening with your swaps.</p>
+                    </div>
+                    <a href="browse.html" class="btn btn-primary">Find a partner</a>
+                </div>
+
+                <!-- Summary numbers -->
+                <div class="grid grid-4">
+                    <div class="card stat-card"><strong>3</strong><span>Skills offered</span></div>
+                    <div class="card stat-card"><strong>2</strong><span>New requests</span></div>
+                    <div class="card stat-card"><strong>1</strong><span>Upcoming session</span></div>
+                    <div class="card stat-card"><strong>4.8</strong><span>Your rating</span></div>
+                </div>
+
+                <!-- Next session -->
+                <div class="card panel mt-3">
+                    <h2>Next session</h2>
+                    <div class="list-item">
+                        <span class="avatar" data-color="purple">SA</span>
+                        <div class="list-item-body">
+                            <h3>Photoshop &#8644; Video editing with Sara Ali</h3>
+                            <p>Sunday, 22 November &middot; 6:00 pm &middot; Online</p>
+                        </div>
+                        <a href="sessions.html" class="btn btn-outline btn-small">View</a>
+                    </div>
+                </div>
+
+                <!-- Suggested partners from the matching system -->
+                <div class="card panel">
+                    <h2>Suggested partners</h2>
+                    <p class="text-muted">These people teach what you want and want what you teach.</p>
+                    <div class="list-item">
+                        <span class="avatar" data-color="orange">JM</span>
+                        <div class="list-item-body">
+                            <h3>John Miller <span class="badge badge-success">92% match</span></h3>
+                            <p>Teaches English &middot; wants to learn Arabic</p>
+                        </div>
+                        <a href="skill-details.html" class="btn btn-primary btn-small">View</a>
+                    </div>
+                    <div class="list-item">
+                        <span class="avatar" data-color="green">KH</span>
+                        <div class="list-item-body">
+                            <h3>Karim Hassan <span class="badge badge-success">85% match</span></h3>
+                            <p>Teaches Guitar &middot; wants to learn Video editing</p>
+                        </div>
+                        <a href="skill-details.html" class="btn btn-primary btn-small">View</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- ===== Site footer ===== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>SkillSwap</h4>
+                    <p>Teach what you know, learn what you love. Free skill exchange for everyone.</p>
+                </div>
+                <div>
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="browse.html">Browse Skills</a></li>
+                        <li><a href="register.html">Create account</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Community</h4>
+                    <ul>
+                        <li><a href="index.html#how-it-works">How it works</a></li>
+                        <li><a href="index.html#safety">Safety tips</a></li>
+                        <li><a href="messages.html">Messages</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="footer-bottom">&copy; <span id="year">2026</span> SkillSwap &middot; CNC111 Web Programming Project &middot; E-JUST</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

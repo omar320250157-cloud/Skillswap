@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<!-- Profile page: bio, skills, rating breakdown and reviews -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="SkillSwap member profile.">
+    <title>Sara Ali | SkillSwap</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- ===== Site header and main navigation ===== -->
+    <header class="site-header">
+        <div class="container">
+            <a href="index.html" class="logo" aria-label="SkillSwap home">
+                <span class="logo-mark">&#8644;</span>
+                <span>Skill<span>Swap</span></span>
+            </a>
+
+            <!-- Menu button, shown on phones only -->
+            <button class="nav-toggle" type="button" aria-label="Open menu" aria-controls="site-nav" aria-expanded="false">&#9776;</button>
+
+            <nav id="site-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="browse.html">Browse Skills</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="messages.html">Messages</a>
+            <a href="profile.html" class="active" aria-current="page">Profile</a>
+            <a href="admin.html">Admin</a>
+            <a href="login.html" class="btn btn-outline btn-small">Log in</a>
+            <a href="register.html" class="btn btn-primary btn-small">Sign up</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== Page content ===== -->
+    <main>
+        <div class="container section">
+            <!-- Profile summary -->
+            <section class="card profile-header">
+                <span class="avatar avatar-large" data-color="purple">SA</span>
+                <div>
+                    <h1>Sara Ali</h1>
+                    <p class="text-muted">Graphic designer &middot; Cairo &middot; Member since March 2025</p>
+                    <span class="badge badge-success">Email verified</span>
+                </div>
+                <div class="profile-stats">
+                    <div><strong>4.9</strong><span>Rating</span></div>
+                    <div><strong>54</strong><span>Sessions</span></div>
+                    <div><strong>32</strong><span>Reviews</span></div>
+                </div>
+            </section>
+
+            <div class="grid grid-2 mt-3">
+                <!-- About and skills -->
+                <section class="card">
+                    <h2>About me</h2>
+                    <p>I design social media content for small businesses. I love teaching and I am learning Spanish so I can travel through South America.</p>
+                    <h3 class="mt-2">Teaches</h3>
+                    <div class="tag-list">
+                        <span class="badge">Adobe Photoshop</span>
+                        <span class="badge">Illustrator</span>
+                        <span class="badge">Canva</span>
+                    </div>
+                    <h3 class="mt-2">Wants to learn</h3>
+                    <div class="tag-list">
+                        <span class="badge badge-muted">Spanish</span>
+                        <span class="badge badge-muted">Video editing</span>
+                    </div>
+                    <a href="request-swap.html" class="btn btn-primary mt-3">Request Swap</a>
+                </section>
+
+                <!-- Rating breakdown -->
+                <section class="card">
+                    <h2>Ratings</h2>
+                    <ul class="rating-bars">
+                        <li>5 &#9733; <span class="bar"><span style="width: 88%"></span></span> 28</li>
+                        <li>4 &#9733; <span class="bar"><span style="width: 9%"></span></span> 3</li>
+                        <li>3 &#9733; <span class="bar"><span style="width: 3%"></span></span> 1</li>
+                        <li>2 &#9733; <span class="bar"><span style="width: 0%"></span></span> 0</li>
+                        <li>1 &#9733; <span class="bar"><span style="width: 0%"></span></span> 0</li>
+                    </ul>
+                    <ul class="details-list mt-2">
+                        <li>Knowledge <span>4.9 / 5</span></li>
+                        <li>Punctuality <span>4.8 / 5</span></li>
+                        <li>Communication <span>5.0 / 5</span></li>
+                    </ul>
+                </section>
+            </div>
+
+            <!-- Reviews from past partners -->
+            <section class="card mt-3">
+                <h2>Reviews</h2>
+                <article class="review">
+                    <div class="review-head">
+                        <span class="avatar" data-color="green">KH</span>
+                        <div>
+                            <strong>Karim Hassan</strong> <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><br>
+                            <small>Swapped Photoshop for Guitar &middot; October 2026</small>
+                        </div>
+                    </div>
+                    <p>Sara explains every tool clearly and gave me practice files after each session. Highly recommended!</p>
+                </article>
+                <article class="review">
+                    <div class="review-head">
+                        <span class="avatar" data-color="orange">JM</span>
+                        <div>
+                            <strong>John Miller</strong> <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span><br>
+                            <small>Swapped Photoshop for English &middot; September 2026</small>
+                        </div>
+                    </div>
+                    <p>Very patient teacher. One session started a bit late, but she made up the time.</p>
+                </article>
+            </section>
+        </div>
+    </main>
+
+    <!-- ===== Site footer ===== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>SkillSwap</h4>
+                    <p>Teach what you know, learn what you love. Free skill exchange for everyone.</p>
+                </div>
+                <div>
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="browse.html">Browse Skills</a></li>
+                        <li><a href="register.html">Create account</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Community</h4>
+                    <ul>
+                        <li><a href="index.html#how-it-works">How it works</a></li>
+                        <li><a href="index.html#safety">Safety tips</a></li>
+                        <li><a href="messages.html">Messages</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="footer-bottom">&copy; <span id="year">2026</span> SkillSwap &middot; CNC111 Web Programming Project &middot; E-JUST</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

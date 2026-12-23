@@ -1,0 +1,62 @@
+@model MessagesViewModel
+@{
+    ViewData["Title"] = "Messages";
+    ViewData["Description"] = "Chat with your skill swap partners.";
+    ViewData["Section"] = "Messages";
+    var partner = Model.Partner;
+}
+<div class="container">
+    <h1 class="visually-hidden">Messages</h1>
+    <div class="messages-layout">
+        <!-- List of conversations -->
+        <aside class="conversation-list" aria-label="Conversations">
+            <h2>Messages</h2>
+            @foreach (var item in Model.Conversations)
+            {
+                var isOpen = item.Partner.Id == partner?.Id;
+                <a asp-action="Index" asp-route-with="@item.Partner.Id" class="conversation @(isOpen ? "active" : "")" aria-current="@(isOpen ? "true" : null)">
+                    <span class="avatar" data-color="@item.Partner.AvatarColor">@DisplayText.Initials(item.Partner.FullName)</span>
+                    <div><strong>@item.Partner.FullName</strong><p>@item.LastMessage</p></div>
+                </a>
+            }
+        </aside>
+
+        <!-- Open conversation -->
+        @if (partner == null)
+        {
+            <section class="chat" aria-label="Chat">
+                <div class="chat-body">
+                    <p class="text-muted">No messages yet. Open a skill and press &#8220;Send a message&#8221; to start a chat.</p>
+                </div>
+            </section>
+        }
+        else
+        {
+            <section class="chat" aria-label="Chat with @partner.FullName">
+                <div class="chat-header">
+                    <span class="avatar" data-color="@partner.AvatarColor">@DisplayText.Initials(partner.FullName)</span>
+                    <div>
+                        <h3><a asp-controller="Profile" asp-action="Index" asp-route-id="@partner.Id">@partner.FullName</a></h3>
+                        <small class="text-muted">@Model.Subject</small>
+                    </div>
+                </div>
+
+                <div class="chat-body" id="chat-body">
+                    @foreach (var message in Model.Messages)
+                    {
+                        <div class="message @(message.SenderId == Model.MyId ? "sent" : "")">@message.Body<time>@DisplayText.ChatTime(message.SentAt)</time></div>
+                    }
+                </div>
+
+                <!-- main.js sends and receives messages with fetch() -->
+                <form class="chat-form" id="chat-form" asp-action="Send" method="post"
+                      data-partner-id="@partner.Id" data-new-url="@Url.Action("New")" data-last-id="@Model.LastReceivedId">
+                    <label for="message" class="visually-hidden">Type a message</label>
+                    <input type="text" id="message" name="message" maxlength="1000" placeholder="Type a message..." autocomplete="off" />
+                    <button type="submit" class="btn btn-primary">Send</button>
+                </form>
+                <div class="form-message" id="chat-error" role="alert"></div>
+            </section>
+        }
+    </div>
+</div>

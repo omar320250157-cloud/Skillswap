@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<!-- Dashboard > Sessions: upcoming and past sessions, rating form -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Your upcoming and past SkillSwap sessions.">
+    <title>Sessions | SkillSwap</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- ===== Site header and main navigation ===== -->
+    <header class="site-header">
+        <div class="container">
+            <a href="index.html" class="logo" aria-label="SkillSwap home">
+                <span class="logo-mark">&#8644;</span>
+                <span>Skill<span>Swap</span></span>
+            </a>
+
+            <!-- Menu button, shown on phones only -->
+            <button class="nav-toggle" type="button" aria-label="Open menu" aria-controls="site-nav" aria-expanded="false">&#9776;</button>
+
+            <nav id="site-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="browse.html">Browse Skills</a>
+            <a href="dashboard.html" class="active" aria-current="page">Dashboard</a>
+            <a href="messages.html">Messages</a>
+            <a href="profile.html">Profile</a>
+            <a href="admin.html">Admin</a>
+            <a href="login.html" class="btn btn-outline btn-small">Log in</a>
+            <a href="register.html" class="btn btn-primary btn-small">Sign up</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== Page content ===== -->
+    <main>
+        <div class="container dashboard-layout">
+            <!-- Dashboard side menu -->
+            <aside class="sidebar" aria-label="Dashboard menu">
+                <a href="dashboard.html">Overview</a>
+                <a href="my-skills.html">My Skills</a>
+                <a href="requests.html">Requests</a>
+                <a href="sessions.html" class="active" aria-current="page">Sessions</a>
+                <a href="profile.html">My Profile</a>
+            </aside>
+
+            <section>
+                <div class="panel-header">
+                    <h1>Sessions</h1>
+                </div>
+
+                <!-- Tabs: upcoming and past sessions -->
+                <div class="card" data-tabs>
+                    <div class="tabs" role="tablist">
+                        <button type="button" class="tab-button active" role="tab" aria-selected="true" data-target="upcoming">Upcoming</button>
+                        <button type="button" class="tab-button" role="tab" aria-selected="false" data-target="past">Past</button>
+                    </div>
+
+                    <div class="tab-panel active" id="upcoming" role="tabpanel">
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr><th>Partner</th><th>Swap</th><th>Date</th><th>Type</th><th>Status</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>Sara Ali</td><td>Photoshop &#8644; Video editing</td><td>Sun 22 Nov, 6:00 pm</td><td>Online</td><td><span class="badge badge-success">Confirmed</span></td></tr>
+                                    <tr><td>John Miller</td><td>English &#8644; Spanish</td><td>Thu 26 Nov, 7:00 pm</td><td>Online</td><td><span class="badge badge-warning">Waiting</span></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="tab-panel" id="past" role="tabpanel">
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr><th>Partner</th><th>Swap</th><th>Date</th><th>Status</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>Nour Mostafa</td><td>Python &#8644; Video editing</td><td>Sun 8 Nov</td><td><span class="badge badge-success">Completed</span></td></tr>
+                                    <tr><td>Omar Farouk</td><td>Excel &#8644; Spanish</td><td>Tue 3 Nov</td><td><span class="badge badge-success">Completed</span></td></tr>
+                                    <tr><td>Hana Emad</td><td>Cooking &#8644; Video editing</td><td>Fri 30 Oct</td><td><span class="badge badge-danger">No-show</span></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rate a completed session -->
+                <div class="card mt-3">
+                    <h2>Rate your last session</h2>
+                    <p class="text-muted">How was your Python session with Nour Mostafa?</p>
+                    <form id="rating-form" novalidate>
+                        <div class="form-message" role="alert"></div>
+                        <!-- Stars are listed 5 to 1; CSS shows them left to right -->
+                        <div class="star-rating" role="radiogroup" aria-label="Star rating">
+                            <input type="radio" id="star5" name="stars" value="5"><label for="star5" title="5 stars">&#9733;</label>
+                            <input type="radio" id="star4" name="stars" value="4"><label for="star4" title="4 stars">&#9733;</label>
+                            <input type="radio" id="star3" name="stars" value="3"><label for="star3" title="3 stars">&#9733;</label>
+                            <input type="radio" id="star2" name="stars" value="2"><label for="star2" title="2 stars">&#9733;</label>
+                            <input type="radio" id="star1" name="stars" value="1"><label for="star1" title="1 star">&#9733;</label>
+                        </div>
+                        <div class="form-group mt-2">
+                            <label for="review">Your review (optional)</label>
+                            <textarea id="review" name="review" placeholder="What went well? What could be better?"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Submit rating</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- ===== Site footer ===== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>SkillSwap</h4>
+                    <p>Teach what you know, learn what you love. Free skill exchange for everyone.</p>
+                </div>
+                <div>
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="browse.html">Browse Skills</a></li>
+                        <li><a href="register.html">Create account</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Community</h4>
+                    <ul>
+                        <li><a href="index.html#how-it-works">How it works</a></li>
+                        <li><a href="index.html#safety">Safety tips</a></li>
+                        <li><a href="messages.html">Messages</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="footer-bottom">&copy; <span id="year">2026</span> SkillSwap &middot; CNC111 Web Programming Project &middot; E-JUST</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

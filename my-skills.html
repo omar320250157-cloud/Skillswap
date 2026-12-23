@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<!-- Dashboard > My Skills: skills offered and wanted, add or remove -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Manage the skills you offer and want.">
+    <title>My Skills | SkillSwap</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- ===== Site header and main navigation ===== -->
+    <header class="site-header">
+        <div class="container">
+            <a href="index.html" class="logo" aria-label="SkillSwap home">
+                <span class="logo-mark">&#8644;</span>
+                <span>Skill<span>Swap</span></span>
+            </a>
+
+            <!-- Menu button, shown on phones only -->
+            <button class="nav-toggle" type="button" aria-label="Open menu" aria-controls="site-nav" aria-expanded="false">&#9776;</button>
+
+            <nav id="site-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="browse.html">Browse Skills</a>
+            <a href="dashboard.html" class="active" aria-current="page">Dashboard</a>
+            <a href="messages.html">Messages</a>
+            <a href="profile.html">Profile</a>
+            <a href="admin.html">Admin</a>
+            <a href="login.html" class="btn btn-outline btn-small">Log in</a>
+            <a href="register.html" class="btn btn-primary btn-small">Sign up</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== Page content ===== -->
+    <main>
+        <div class="container dashboard-layout">
+            <!-- Dashboard side menu -->
+            <aside class="sidebar" aria-label="Dashboard menu">
+                <a href="dashboard.html">Overview</a>
+                <a href="my-skills.html" class="active" aria-current="page">My Skills</a>
+                <a href="requests.html">Requests</a>
+                <a href="sessions.html">Sessions</a>
+                <a href="profile.html">My Profile</a>
+            </aside>
+
+            <section>
+                <div class="panel-header">
+                    <h1>My Skills</h1>
+                </div>
+
+                <!-- Lists of skills offered and wanted -->
+                <div class="grid grid-2 skill-columns">
+                    <div class="card">
+                        <h2>Skills I can teach</h2>
+                        <ul class="skill-tag-list" id="offer-list">
+                            <li><span>Spanish <span class="badge">Intermediate</span></span><button type="button" class="remove-skill">Remove</button></li>
+                            <li><span>Video editing <span class="badge">Advanced</span></span><button type="button" class="remove-skill">Remove</button></li>
+                            <li><span>Python programming <span class="badge">Beginner</span></span><button type="button" class="remove-skill">Remove</button></li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h2>Skills I want to learn</h2>
+                        <ul class="skill-tag-list" id="want-list">
+                            <li><span>Adobe Photoshop <span class="badge">Beginner</span></span><button type="button" class="remove-skill">Remove</button></li>
+                            <li><span>Guitar <span class="badge">Beginner</span></span><button type="button" class="remove-skill">Remove</button></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Add a new skill -->
+                <div class="card mt-3">
+                    <h2>Add a skill</h2>
+                    <form id="add-skill-form" novalidate>
+                        <div class="form-message" role="alert"></div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="skillname">Skill name</label>
+                                <input type="text" id="skillname" name="skillname" placeholder="e.g. Photography">
+                            </div>
+                            <div class="form-group">
+                                <label for="skilltype">I want to</label>
+                                <select id="skilltype" name="skilltype">
+                                    <option value="offer">Teach this skill</option>
+                                    <option value="want">Learn this skill</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="skilllevel">My level</label>
+                            <select id="skilllevel" name="skilllevel">
+                                <option>Beginner</option>
+                                <option>Intermediate</option>
+                                <option>Advanced</option>
+                                <option>Expert</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Add skill</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- ===== Site footer ===== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>SkillSwap</h4>
+                    <p>Teach what you know, learn what you love. Free skill exchange for everyone.</p>
+                </div>
+                <div>
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="browse.html">Browse Skills</a></li>
+                        <li><a href="register.html">Create account</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Community</h4>
+                    <ul>
+                        <li><a href="index.html#how-it-works">How it works</a></li>
+                        <li><a href="index.html#safety">Safety tips</a></li>
+                        <li><a href="messages.html">Messages</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="footer-bottom">&copy; <span id="year">2026</span> SkillSwap &middot; CNC111 Web Programming Project &middot; E-JUST</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

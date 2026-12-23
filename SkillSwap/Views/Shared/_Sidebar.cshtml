@@ -1,0 +1,13 @@
+@model string
+@* Dashboard side menu; the model is the name of the current page *@
+@{
+    string? Active(string page) => Model == page ? "active" : null;
+    string? Current(string page) => Model == page ? "page" : null;
+}
+<aside class="sidebar" aria-label="Dashboard menu">
+    <a asp-controller="Home" asp-action="Dashboard" class="@Active("Overview")" aria-current="@Current("Overview")">Overview</a>
+    <a asp-controller="Skills" asp-action="Mine" class="@Active("My Skills")" aria-current="@Current("My Skills")">My Skills</a>
+    <a asp-controller="Requests" asp-action="Index" class="@Active("Requests")" aria-current="@Current("Requests")">Requests</a>
+    <a asp-controller="Sessions" asp-action="Index" class="@Active("Sessions")" aria-current="@Current("Sessions")">Sessions</a>
+    <a asp-controller="Profile" asp-action="Index">My Profile</a>
+</aside>

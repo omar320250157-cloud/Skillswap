@@ -1,0 +1,1476 @@
+/* =========================================================
+   SkillSwap - Main Stylesheet
+   CNC111 Network and Web Programming - Phase 1
+   ---------------------------------------------------------
+   Contents
+   1.  Variables (custom properties)
+   2.  Reset and base element styles
+   3.  Layout helpers (container, grid, sections)
+   4.  Header and navigation
+   5.  Buttons, badges and avatars
+   6.  Hero and home page
+   7.  Cards (skills, steps, stats)
+   8.  Forms
+   9.  Browse page (filters)
+   10. Skill details page
+   11. Dashboard (sidebar, panels, tabs, tables)
+   12. Profile page and reviews
+   13. Messages page
+   14. Admin panel
+   15. Star rating input
+   16. Footer
+   17. Utilities
+   18. Responsive design (media queries)
+   ========================================================= */
+
+
+/* ---------- 1. Variables ---------- */
+:root {
+    --color-primary: #2f6fed;
+    --color-primary-dark: #1f54c2;
+    --color-primary-light: #e8f0fe;
+    --color-accent: #ff8a3d;
+    --color-success: #1e9e62;
+    --color-warning: #d99a00;
+    --color-danger: #d64545;
+    --color-text: #1d2433;
+    --color-muted: #5c667a;
+    --color-border: #dfe3ea;
+    --color-bg: #f6f8fb;
+    --color-white: #ffffff;
+
+    --font-main: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --radius: 10px;
+    --radius-small: 6px;
+    --shadow: 0 2px 8px rgba(29, 36, 51, 0.08);
+    --shadow-hover: 0 6px 18px rgba(29, 36, 51, 0.14);
+    --max-width: 1140px;
+    --transition: 0.2s ease;
+}
+
+
+/* ---------- 2. Reset and base element styles ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-main);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Element selectors */
+h1,
+h2,
+h3,
+h4 {
+    line-height: 1.25;
+    color: var(--color-text);
+}
+
+h1 { font-size: 2.4rem; }
+h2 { font-size: 1.8rem; margin-bottom: 0.75rem; }
+h3 { font-size: 1.2rem; margin-bottom: 0.4rem; }
+
+p { margin-bottom: 0.75rem; }
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+a:hover,
+a:focus {
+    color: var(--color-primary-dark);
+    text-decoration: underline;
+}
+
+img { max-width: 100%; display: block; }
+
+ul { list-style: none; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+main {
+    flex: 1;
+}
+
+/* Keyboard focus is always visible (accessibility) */
+:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+
+/* ---------- 3. Layout helpers ---------- */
+.container {
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section {
+    padding: 56px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+/* Adjacent sibling combinator: the paragraph right after a section title */
+.section-title + .section-subtitle {
+    text-align: center;
+    color: var(--color-muted);
+    max-width: 620px;
+    margin: 0 auto 36px;
+}
+
+.grid {
+    display: grid;
+    gap: 24px;
+}
+
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+.page-header {
+    background-color: var(--color-white);
+    border-bottom: 1px solid var(--color-border);
+    padding: 32px 0;
+}
+
+.page-header p {
+    color: var(--color-muted);
+    margin: 6px 0 0;
+}
+
+
+/* ---------- 4. Header and navigation ---------- */
+.site-header {
+    background-color: var(--color-white);
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.site-header .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.logo:hover {
+    text-decoration: none;
+    color: var(--color-text);
+}
+
+.logo-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    font-size: 1rem;
+}
+
+.logo span:last-child {
+    color: var(--color-primary);
+}
+
+/* ID selector: the main navigation */
+#site-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Child combinator: only the direct links of the nav list */
+#site-nav > a {
+    color: var(--color-muted);
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: var(--radius-small);
+}
+
+#site-nav > a:hover {
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+/* The link of the page the user is on */
+#site-nav > a.active {
+    color: var(--color-primary);
+    background-color: var(--color-primary-light);
+}
+
+/* Buttons inside the nav: these rules need the #site-nav id to win
+   over "#site-nav > a" above (specificity) */
+#site-nav > a.btn {
+    padding: 6px 14px;
+    margin-left: 4px;
+}
+
+#site-nav > a.btn-outline {
+    color: var(--color-primary);
+}
+
+#site-nav > a.btn-outline:hover {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+#site-nav > a.btn-primary,
+#site-nav > a.btn-primary:hover {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+#site-nav > a.btn-primary:hover {
+    background-color: var(--color-primary-dark);
+}
+
+.nav-toggle {
+    display: none;
+    background: none;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    font-size: 1.4rem;
+    width: 44px;
+    height: 40px;
+    cursor: pointer;
+    color: var(--color-text);
+}
+
+
+/* ---------- 5. Buttons, badges and avatars ---------- */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border: 2px solid transparent;
+    border-radius: var(--radius-small);
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color var(--transition), color var(--transition),
+                border-color var(--transition);
+}
+
+.btn:hover {
+    text-decoration: none;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-dark);
+    color: var(--color-white);
+}
+
+.btn-outline {
+    background-color: transparent;
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.btn-outline:hover {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.btn-light {
+    background-color: var(--color-white);
+    color: var(--color-primary);
+}
+
+.btn-danger {
+    background-color: var(--color-danger);
+    color: var(--color-white);
+}
+
+.btn-success {
+    background-color: var(--color-success);
+    color: var(--color-white);
+}
+
+.btn-small {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+}
+
+.btn-block {
+    display: block;
+    width: 100%;
+}
+
+.badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
+}
+
+.badge-success { background-color: #e3f6ec; color: var(--color-success); }
+.badge-warning { background-color: #fff4d6; color: #9a6c00; }
+.badge-danger  { background-color: #fde8e8; color: var(--color-danger); }
+.badge-muted   { background-color: #eceff3; color: var(--color-muted); }
+
+.avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    font-weight: 700;
+}
+
+.avatar-large {
+    width: 96px;
+    height: 96px;
+    font-size: 2rem;
+}
+
+/* Attribute selectors: colour avatars by a data attribute */
+.avatar[data-color="orange"] { background-color: var(--color-accent); }
+.avatar[data-color="green"]  { background-color: var(--color-success); }
+.avatar[data-color="purple"] { background-color: #7a4fd6; }
+.avatar[data-color="red"]    { background-color: var(--color-danger); }
+
+.stars {
+    color: #f5a623;
+    letter-spacing: 1px;
+}
+
+
+/* ---------- 6. Hero and home page ---------- */
+.hero {
+    background: linear-gradient(135deg, var(--color-primary) 0%, #5b8ff9 100%);
+    color: var(--color-white);
+    padding: 80px 0;
+}
+
+.hero .container {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 40px;
+}
+
+.hero h1 {
+    color: var(--color-white);
+    margin-bottom: 16px;
+}
+
+.hero p {
+    font-size: 1.15rem;
+    opacity: 0.95;
+    margin-bottom: 28px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.hero-actions .btn-outline {
+    border-color: var(--color-white);
+    color: var(--color-white);
+}
+
+.hero-actions .btn-outline:hover {
+    background-color: var(--color-white);
+    color: var(--color-primary);
+}
+
+/* The "swap" illustration made with HTML and CSS only */
+.hero-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+
+.swap-card {
+    background-color: var(--color-white);
+    color: var(--color-text);
+    border-radius: var(--radius);
+    padding: 20px;
+    width: 170px;
+    text-align: center;
+    box-shadow: var(--shadow-hover);
+}
+
+.swap-card .avatar {
+    display: flex;
+    margin: 0 auto 10px;
+}
+
+.swap-card small {
+    display: block;
+    color: var(--color-muted);
+}
+
+.swap-arrow {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.home-search {
+    display: flex;
+    gap: 8px;
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+.home-search input {
+    flex: 1;
+}
+
+.categories {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.categories a {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    padding: 6px 16px;
+    color: var(--color-text);
+}
+
+.categories a:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+.cta {
+    background-color: var(--color-text);
+    color: var(--color-white);
+    text-align: center;
+    border-radius: var(--radius);
+    padding: 48px 24px;
+}
+
+.cta h2 {
+    color: var(--color-white);
+}
+
+
+/* ---------- 7. Cards ---------- */
+.card {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+}
+
+.step-card {
+    text-align: center;
+}
+
+.step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+}
+
+.step-card p {
+    color: var(--color-muted);
+    margin: 0;
+}
+
+.skill-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.skill-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+}
+
+.skill-card-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.skill-card-top h3 {
+    margin: 0;
+}
+
+.skill-card-top small {
+    color: var(--color-muted);
+}
+
+/* Descendant combinator: paragraphs inside skill cards */
+.skill-card p {
+    color: var(--color-muted);
+    font-size: 0.93rem;
+    margin: 0;
+}
+
+.skill-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.skill-card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--color-border);
+}
+
+.wants {
+    font-size: 0.85rem;
+    color: var(--color-muted);
+}
+
+.wants strong {
+    color: var(--color-text);
+}
+
+.stat-card {
+    text-align: center;
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 2rem;
+    color: var(--color-primary);
+}
+
+.stat-card span {
+    color: var(--color-muted);
+    font-size: 0.9rem;
+}
+
+
+/* ---------- 8. Forms ---------- */
+.form-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 56px 20px;
+}
+
+.form-card {
+    width: 100%;
+    max-width: 460px;
+}
+
+.form-card h1 {
+    font-size: 1.8rem;
+    margin-bottom: 6px;
+}
+
+.form-card > p {
+    color: var(--color-muted);
+    margin-bottom: 24px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.92rem;
+    margin-bottom: 6px;
+}
+
+/* Attribute selectors for text-like inputs */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="search"],
+input[type="date"],
+input[type="time"],
+select,
+textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--color-text);
+    background-color: var(--color-white);
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-light);
+}
+
+/* Invalid fields after the user has typed something */
+input:not(:placeholder-shown):invalid {
+    border-color: var(--color-danger);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 400;
+}
+
+.checkbox input {
+    width: auto;
+}
+
+.form-footer {
+    text-align: center;
+    margin-top: 18px;
+    color: var(--color-muted);
+    font-size: 0.92rem;
+}
+
+.form-message {
+    display: none;
+    padding: 10px 14px;
+    border-radius: var(--radius-small);
+    margin-bottom: 16px;
+    font-size: 0.92rem;
+}
+
+.form-message.error {
+    display: block;
+    background-color: #fde8e8;
+    color: var(--color-danger);
+}
+
+.form-message.success {
+    display: block;
+    background-color: #e3f6ec;
+    color: var(--color-success);
+}
+
+fieldset {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    padding: 12px 16px;
+    margin-bottom: 18px;
+}
+
+legend {
+    font-weight: 600;
+    padding: 0 6px;
+}
+
+
+/* ---------- 9. Browse page ---------- */
+.browse-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.filters {
+    position: sticky;
+    top: 88px;
+}
+
+.filters h2 {
+    font-size: 1.2rem;
+}
+
+.results-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    color: var(--color-muted);
+}
+
+.no-results {
+    display: none;
+    text-align: center;
+    padding: 40px;
+    color: var(--color-muted);
+}
+
+/* Shown by JavaScript when the filters hide every card */
+.no-results.show {
+    display: block;
+}
+
+/* Cards hidden by the filters */
+.skill-card.hidden {
+    display: none;
+}
+
+
+/* ---------- 10. Skill details page ---------- */
+.details-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.teacher-box {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.teacher-box h3 {
+    margin: 0;
+}
+
+.details-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.details-list li:last-child {
+    border-bottom: none;
+}
+
+.details-list span {
+    color: var(--color-muted);
+}
+
+.availability {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.side-card {
+    position: sticky;
+    top: 88px;
+}
+
+.side-card .btn {
+    margin-top: 12px;
+}
+
+.breadcrumb {
+    font-size: 0.9rem;
+    color: var(--color-muted);
+    margin-bottom: 8px;
+}
+
+/* General sibling combinator: every link after the first one gets a separator */
+.breadcrumb a ~ a::before {
+    content: "/";
+    color: var(--color-muted);
+    margin: 0 8px;
+}
+
+
+/* ---------- 11. Dashboard ---------- */
+.dashboard-layout {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    gap: 28px;
+    align-items: start;
+    padding: 32px 20px;
+}
+
+.sidebar {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 12px;
+    position: sticky;
+    top: 88px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 10px 14px;
+    border-radius: var(--radius-small);
+    color: var(--color-muted);
+    font-weight: 500;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.panel-header h1 {
+    font-size: 1.7rem;
+}
+
+.panel + .panel {
+    margin-top: 24px;
+}
+
+.list-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.list-item:last-child {
+    border-bottom: none;
+}
+
+.list-item-body {
+    flex: 1;
+}
+
+.list-item-body h3 {
+    font-size: 1rem;
+    margin: 0;
+}
+
+.list-item-body p {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+}
+
+.list-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    gap: 4px;
+    border-bottom: 2px solid var(--color-border);
+    margin-bottom: 20px;
+}
+
+.tab-button {
+    background: none;
+    border: none;
+    padding: 10px 18px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-muted);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+}
+
+.tab-button.active {
+    color: var(--color-primary);
+    border-bottom-color: var(--color-primary);
+}
+
+.tab-panel {
+    display: none;
+}
+
+.tab-panel.active {
+    display: block;
+}
+
+/* Data tables (sessions, admin) */
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.data-table th,
+.data-table td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 0.92rem;
+}
+
+.data-table th {
+    background-color: var(--color-bg);
+    color: var(--color-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    letter-spacing: 0.5px;
+}
+
+/* Pseudo-class: zebra stripes on even rows */
+.data-table tbody tr:nth-child(even) {
+    background-color: #fafbfd;
+}
+
+.data-table tbody tr:hover {
+    background-color: var(--color-primary-light);
+}
+
+.skill-columns h2 {
+    font-size: 1.15rem;
+}
+
+.skill-tag-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.remove-skill {
+    background: none;
+    border: none;
+    color: var(--color-danger);
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+
+/* ---------- 12. Profile page and reviews ---------- */
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.profile-header h1 {
+    font-size: 1.9rem;
+}
+
+.profile-stats {
+    display: flex;
+    gap: 28px;
+    margin-left: auto;
+}
+
+.profile-stats div {
+    text-align: center;
+}
+
+.profile-stats strong {
+    display: block;
+    font-size: 1.5rem;
+    color: var(--color-primary);
+}
+
+.profile-stats span {
+    font-size: 0.85rem;
+    color: var(--color-muted);
+}
+
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.review {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.review:last-child {
+    border-bottom: none;
+}
+
+.review-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 6px;
+}
+
+.review-head small {
+    color: var(--color-muted);
+}
+
+.review p {
+    margin: 0;
+    color: var(--color-muted);
+}
+
+.rating-bars li {
+    display: grid;
+    grid-template-columns: 50px 1fr 30px;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+}
+
+.bar {
+    height: 8px;
+    background-color: var(--color-border);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.bar span {
+    display: block;
+    height: 100%;
+    background-color: #f5a623;
+}
+
+
+/* ---------- 13. Messages page ---------- */
+.messages-layout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    height: 600px;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 32px auto;
+}
+
+.conversation-list {
+    border-right: 1px solid var(--color-border);
+    overflow-y: auto;
+}
+
+.conversation-list h2 {
+    font-size: 1.1rem;
+    padding: 16px;
+    margin: 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.conversation {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--color-border);
+    cursor: pointer;
+    color: var(--color-text);
+}
+
+.conversation:hover,
+.conversation.active {
+    background-color: var(--color-primary-light);
+    text-decoration: none;
+}
+
+.conversation p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--color-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 180px;
+}
+
+.chat {
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.chat-header h3 {
+    margin: 0;
+}
+
+.chat-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background-color: var(--color-bg);
+}
+
+.message {
+    align-self: flex-start;
+    max-width: 70%;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    font-size: 0.93rem;
+}
+
+/* Messages sent by the current user sit on the right */
+.message.sent {
+    align-self: flex-end;
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    border-color: var(--color-primary);
+}
+
+.message time {
+    display: block;
+    font-size: 0.72rem;
+    opacity: 0.7;
+    margin-top: 4px;
+}
+
+.chat-form {
+    display: flex;
+    gap: 8px;
+    padding: 14px;
+    border-top: 1px solid var(--color-border);
+}
+
+.chat-form input {
+    flex: 1;
+}
+
+
+/* ---------- 14. Admin panel ---------- */
+.admin-tools {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.admin-tools input {
+    max-width: 320px;
+}
+
+.report-item {
+    border-left: 4px solid var(--color-warning);
+}
+
+.report-item.resolved {
+    border-left-color: var(--color-success);
+    opacity: 0.7;
+}
+
+
+/* ---------- 15. Star rating input (CSS only) ---------- */
+/* Radios are listed 5 to 1 and shown right-to-left, so the
+   general sibling combinator (~) can colour every lower star. */
+.star-rating {
+    display: inline-flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 4px;
+}
+
+.star-rating input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.star-rating label {
+    font-size: 2rem;
+    color: var(--color-border);
+    cursor: pointer;
+    margin: 0;
+    transition: color var(--transition);
+}
+
+.star-rating input:checked ~ label,
+.star-rating label:hover,
+.star-rating label:hover ~ label {
+    color: #f5a623;
+}
+
+.star-rating input:focus-visible + label {
+    outline: 3px solid var(--color-accent);
+    border-radius: 4px;
+}
+
+
+/* ---------- 16. Footer ---------- */
+.site-footer {
+    background-color: var(--color-text);
+    color: #c5cad6;
+    padding: 40px 0 20px;
+    margin-top: 56px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 28px;
+}
+
+.site-footer h4 {
+    color: var(--color-white);
+    margin-bottom: 10px;
+}
+
+.site-footer a {
+    color: #c5cad6;
+}
+
+.site-footer a:hover {
+    color: var(--color-white);
+}
+
+.site-footer li {
+    margin-bottom: 6px;
+}
+
+.footer-bottom {
+    border-top: 1px solid #39425a;
+    margin-top: 28px;
+    padding-top: 16px;
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+
+/* ---------- 17. Utilities ---------- */
+.text-muted   { color: var(--color-muted); }
+.text-center  { text-align: center; }
+.mt-1 { margin-top: 8px; }
+.mt-2 { margin-top: 16px; }
+.mt-3 { margin-top: 24px; }
+.mb-2 { margin-bottom: 16px; }
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+
+/* ---------- 18. Responsive design ---------- */
+
+/* Tablets and small laptops */
+@media (max-width: 992px) {
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(2, 1fr); }
+
+    .hero .container,
+    .details-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-visual {
+        display: none;
+    }
+
+    .browse-layout,
+    .dashboard-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .filters,
+    .sidebar,
+    .side-card {
+        position: static;
+    }
+
+    /* Sidebar becomes a horizontal scrolling bar */
+    .sidebar {
+        display: flex;
+        overflow-x: auto;
+        gap: 4px;
+    }
+
+    .sidebar a {
+        white-space: nowrap;
+    }
+
+    .messages-layout {
+        grid-template-columns: 240px 1fr;
+    }
+}
+
+/* Phones */
+@media (max-width: 680px) {
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.45rem; }
+
+    .section { padding: 40px 0; }
+    .hero { padding: 56px 0; }
+
+    .grid-2,
+    .grid-3,
+    .grid-4,
+    .form-row,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Navigation turns into a drop-down menu */
+    .nav-toggle {
+        display: block;
+    }
+
+    #site-nav {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        background-color: var(--color-white);
+        border-bottom: 1px solid var(--color-border);
+        padding: 10px 20px 16px;
+        box-shadow: var(--shadow);
+    }
+
+    #site-nav.open {
+        display: flex;
+    }
+
+    #site-nav > a.btn {
+        margin: 6px 0 0;
+    }
+
+    .home-search {
+        flex-direction: column;
+    }
+
+    .profile-stats {
+        margin-left: 0;
+        width: 100%;
+        justify-content: space-around;
+    }
+
+    .messages-layout {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+
+    .conversation-list {
+        border-right: none;
+        border-bottom: 1px solid var(--color-border);
+        max-height: 220px;
+    }
+
+    .chat-body {
+        min-height: 320px;
+    }
+
+    .message {
+        max-width: 85%;
+    }
+
+    .list-item {
+        flex-wrap: wrap;
+    }
+
+    .admin-tools {
+        flex-direction: column;
+    }
+
+    .admin-tools input {
+        max-width: none;
+    }
+}
+
+/* Printing: hide navigation and buttons */
+@media print {
+    .site-header,
+    .site-footer,
+    .btn,
+    .sidebar {
+        display: none;
+    }
+}

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<!-- Browse Skills page: search box, filters and skill cards -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Search and filter skills offered by the SkillSwap community.">
+    <title>Browse Skills | SkillSwap</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- ===== Site header and main navigation ===== -->
+    <header class="site-header">
+        <div class="container">
+            <a href="index.html" class="logo" aria-label="SkillSwap home">
+                <span class="logo-mark">&#8644;</span>
+                <span>Skill<span>Swap</span></span>
+            </a>
+
+            <!-- Menu button, shown on phones only -->
+            <button class="nav-toggle" type="button" aria-label="Open menu" aria-controls="site-nav" aria-expanded="false">&#9776;</button>
+
+            <nav id="site-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="browse.html" class="active" aria-current="page">Browse Skills</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="messages.html">Messages</a>
+            <a href="profile.html">Profile</a>
+            <a href="admin.html">Admin</a>
+            <a href="login.html" class="btn btn-outline btn-small">Log in</a>
+            <a href="register.html" class="btn btn-primary btn-small">Sign up</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== Page content ===== -->
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h1>Browse skills</h1>
+                <p>Search by name, then narrow the list with the filters.</p>
+            </div>
+        </section>
+
+        <div class="container section">
+            <div class="browse-layout">
+
+                <!-- Filters (left column) -->
+                <aside class="card filters" aria-label="Filters">
+                    <h2>Filters</h2>
+                    <form id="filter-form" role="search">
+                        <div class="form-group">
+                            <label for="search">Search</label>
+                            <input type="search" id="search" name="search" placeholder="Skill, teacher or city">
+                        </div>
+                        <div class="form-group">
+                            <label for="category">Category</label>
+                            <select id="category" name="category">
+                                <option value="">All categories</option>
+                                <option value="languages">Languages</option>
+                                <option value="design">Design</option>
+                                <option value="programming">Programming</option>
+                                <option value="music">Music</option>
+                                <option value="business">Business</option>
+                                <option value="lifestyle">Lifestyle</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="level">Teacher level</label>
+                            <select id="level" name="level">
+                                <option value="">Any level</option>
+                                <option value="beginner">Beginner</option>
+                                <option value="intermediate">Intermediate</option>
+                                <option value="advanced">Advanced</option>
+                                <option value="expert">Expert</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="mode">Session type</label>
+                            <select id="mode" name="mode">
+                                <option value="">Online or in person</option>
+                                <option value="online">Online</option>
+                                <option value="in-person">In person</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="rating">Minimum rating</label>
+                            <select id="rating" name="rating">
+                                <option value="0">Any rating</option>
+                                <option value="4">4 stars and up</option>
+                                <option value="4.5">4.5 stars and up</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Apply filters</button>
+                        <button type="reset" class="btn btn-outline btn-block mt-1">Clear filters</button>
+                    </form>
+                </aside>
+
+                <!-- Results (right column) -->
+                <section aria-label="Results">
+                    <div class="results-bar">
+                        <span id="result-count">9 skills found</span>
+                    </div>
+                    <div class="grid grid-3">
+                        <!-- Skill card: Adobe Photoshop -->
+                        <article class="card skill-card" data-category="design" data-level="advanced" data-mode="online" data-rating="4.9">
+                            <div class="skill-card-top">
+                                <span class="avatar" data-color="purple">SA</span>
+                                <div>
+                                    <h3>Adobe Photoshop</h3>
+                                    <small>Sara Ali &middot; Cairo</small>
+                                </div>
+                            </div>
+                            <p>Photo retouching, layers and social media designs from scratch.</p>
+                            <div class="skill-meta">
+                                <span class="badge">Advanced</span>
+                                <span class="badge badge-muted">Online</span>
+                            </div>
+                            <p class="wants">Wants to learn: <strong>Spanish</strong></p>
+                            <div class="skill-card-bottom">
+                                <span><span class="stars" role="img" aria-label="4.9 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 4.9 (32)</span>
+                                <a href="skill-details.html" class="btn btn-primary btn-small">View</a>
+                            </div>
+                        </article>
+
+                        <!-- Skill card: English Conversation -->
+                        <article class="card skill-card" data-category="languages" data-level="expert" data-mode="both" data-rating="4.8">
+                            <div class="skill-card-top">
+                                <span class="avatar" data-color="orange">JM</span>
+                                <div>
+                                    <h3>English Conversation</h3>
+                                    <small>John Miller &middot; Alexandria</small>
+                                </div>
+                            </div>
+                            <p>Speaking practice for interviews, travel and everyday life.</p>
+                            <div class="skill-meta">
+                                <span class="badge">Expert</span>
+                                <span class="badge badge-muted">Online or in person</span>
+                            </div>
+                            <p class="wants">Wants to learn: <strong>Arabic</strong></p>
+                            <div class="skill-card-bottom">
+                                <span><span class="stars" role="img" aria-label="4.8 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 4.8 (41)</span>
+                                <a href="skill-details.html" class="btn btn-primary btn-small">View</a>
+                            </div>
+                        </article>
+
+                        <!-- Skill card: Guitar for Beginners -->
+                        <article class="card skill-card" data-category="music" data-level="intermediate" data-mode="in-person" data-rating="4.6">
+                            <div class="skill-card-top">
+                                <span class="avatar" data-color="green">KH</span>
+                                <div>
+                                    <h3>Guitar for Beginners</h3>
+                                    <small>Karim Hassan &middot; Giza</small>
+                                </div>
+                            </div>
+                            <p>Chords, strumming patterns and your first five songs.</p>
+                            <div class="skill-meta">
+                                <span class="badge">Intermediate</span>
+                                <span class="badge badge-muted">In person</span>
+                            </div>
+                            <p class="wants">Wants to learn: <strong>Video editing</strong></p>
+                            <div class="skill-card-bottom">
+                                <span><span class="stars" role="img" aria-label="4.6 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 4.6 (18)</span>
+                                <a href="skill-details.html" class="btn btn-primary btn-small">View</a>
+                            </div>
+                        </article>
+
+                        <!-- Skill card: Python Programming -->
+                        <article class="card skill-card" data-category="programming" data-level="advanced" data-mode="online" data-rating="4.7">
+                            <div class="skill-card-top">
+                                <span class="avatar" data-color="">NM</span>
+                                <div>
+                                    <h3>Python Programming</h3>
+                                    <small>Nour Mostafa &middot; Cairo</small>
+                                </div>
+                            </div>
+                            <p>Python basics, problem solving and small automation scripts.</p>
+                            <div class="skill-meta">
+                                <span class="badge">Advanced</span>
+                                <span class="badge badge-muted">Online</span>
+                            </div>
+                            <p class="wants">Wants to learn: <strong>Graphic design</strong></p>
+                            <div class="skill-card-bottom">
+                                <span><span class="stars" role="img" aria-label="4.7 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 4.7 (27)</span>
+                                <a href="skill-details.html" class="btn btn-primary btn-small">View</a>
+                            </div>
+                        </article>
+
+                        <!-- Skill card: Public Speaking -->
+                        <article class="card skill-card" data-category="business" data-level="advanced" data-mode="both" data-rating="4.5">
+                            <div class="skill-card-top">
+                                <span class="avatar" data-color="red">LY</span>
+                                <div>
+                                    <h3>Public Speaking</h3>
+                                    <small>Laila Youssef &middot; Cairo</small>
+                                </div>
+                            </div>
+                            <p>Plan, practise and deliver a confident five-minute talk.</p>
+                            <div class="skill-meta">
+                                <span class="badge">Advanced</span>
+                                <span class="badge badge-muted">Online or in person</span>
+                            </div>
+                            <p class="wants">Wants to learn: <strong>Excel</strong></p>
+                            <div class="skill-card-bottom">
+                                <span><span class="stars" role="img" aria-label="4.5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9734;</span> 4.5 (15)</span>
+                                <a href="skill-details.html" class="btn btn-primary btn-small">View</a>
+                            </div>
+                        </article>
+
+                        <!-- Skill card: Japanese for Beginners -->
+                        <article class="card skill-card" data-category="languages" data-level="intermediate" data-mode="online" data-rating="4.4">
+                            <div class="skill-card-top">
+                                <span class="avatar" data-color="purple">AT</span>
+                                <div>
+                                    <h3>Japanese for Beginners</h3>
+                                    <small>Aya Tanaka &middot; Alexandria</small>
+                                </div>
+                            </div>
+                            <p>Hiragana, katakana and simple daily conversation.</p>
+                            <div class="skill-meta">
+                                <span class="badge">Intermediate</span>
+                                <span class="badge badge-muted">Online</span>
+                            </div>
+                            <p class="wants">Wants to learn: <strong>English</strong></p>
+                            <div class="skill-card-bottom">
+                                <span><span class="stars" role="img" aria-label="4.4 out of 5">&#9733;&#9733;&#9733;&#9733;&#9734;</span> 4.4 (12)</span>
+                                <a href="skill-details.html" class="btn btn-primary btn-small">View</a>
+                            </div>
+                        </article>
+
+                        <!-- Skill card: Microsoft Excel -->
+                        <article class="card skill-card" data-category="business" data-level="expert" data-mode="online" data-rating="4.8">
+                            <div class="skill-card-top">
+                                <span class="avatar" data-color="green">OF</span>
+                                <div>
+                                    <h3>Microsoft Excel</h3>
+                                    <small>Omar Farouk &middot; Mansoura</small>
+                                </div>
+                            </div>
+                            <p>Formulas, pivot tables and dashboards for work or study.</p>
+                            <div class="skill-meta">
+                                <span class="badge">Expert</span>
+                                <span class="badge badge-muted">Online</span>
+                            </div>
+                            <p class="wants">Wants to learn: <strong>Public speaking</strong></p>
+                            <div class="skill-card-bottom">
+                                <span><span class="stars" role="img" aria-label="4.8 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 4.8 (36)</span>
+                                <a href="skill-details.html" class="btn btn-primary btn-small">View</a>
+                            </div>
+                        </article>
+
+                        <!-- Skill card: Video Editing -->
+                        <article class="card skill-card" data-category="design" data-level="intermediate" data-mode="online" data-rating="4.3">
+                            <div class="skill-card-top">
+                                <span class="avatar" data-color="orange">MS</span>
+                                <div>
+                                    <h3>Video Editing</h3>
+                                    <small>Mona Samir &middot; Giza</small>
+                                </div>
+                            </div>
+                            <p>Cut, colour and add music to videos with free tools.</p>
+                            <div class="skill-meta">
+                                <span class="badge">Intermediate</span>
+                                <span class="badge badge-muted">Online</span>
+                            </div>
+                            <p class="wants">Wants to learn: <strong>Guitar</strong></p>
+                            <div class="skill-card-bottom">
+                                <span><span class="stars" role="img" aria-label="4.3 out of 5">&#9733;&#9733;&#9733;&#9733;&#9734;</span> 4.3 (9)</span>
+                                <a href="skill-details.html" class="btn btn-primary btn-small">View</a>
+                            </div>
+                        </article>
+
+                        <!-- Skill card: Home Cooking -->
+                        <article class="card skill-card" data-category="lifestyle" data-level="beginner" data-mode="in-person" data-rating="4.2">
+                            <div class="skill-card-top">
+                                <span class="avatar" data-color="red">HE</span>
+                                <div>
+                                    <h3>Home Cooking</h3>
+                                    <small>Hana Emad &middot; Cairo</small>
+                                </div>
+                            </div>
+                            <p>Simple, healthy Egyptian dishes for students on a budget.</p>
+                            <div class="skill-meta">
+                                <span class="badge">Beginner</span>
+                                <span class="badge badge-muted">In person</span>
+                            </div>
+                            <p class="wants">Wants to learn: <strong>Photography</strong></p>
+                            <div class="skill-card-bottom">
+                                <span><span class="stars" role="img" aria-label="4.2 out of 5">&#9733;&#9733;&#9733;&#9733;&#9734;</span> 4.2 (7)</span>
+                                <a href="skill-details.html" class="btn btn-primary btn-small">View</a>
+                            </div>
+                        </article>
+                    </div>
+                    <p id="no-results" class="no-results">No skills match your search. Try clearing a filter.</p>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===== Site footer ===== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>SkillSwap</h4>
+                    <p>Teach what you know, learn what you love. Free skill exchange for everyone.</p>
+                </div>
+                <div>
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="browse.html">Browse Skills</a></li>
+                        <li><a href="register.html">Create account</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Community</h4>
+                    <ul>
+                        <li><a href="index.html#how-it-works">How it works</a></li>
+                        <li><a href="index.html#safety">Safety tips</a></li>
+                        <li><a href="messages.html">Messages</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="footer-bottom">&copy; <span id="year">2026</span> SkillSwap &middot; CNC111 Web Programming Project &middot; E-JUST</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

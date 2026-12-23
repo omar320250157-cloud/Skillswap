@@ -1,0 +1,70 @@
+@model SwapFormViewModel
+@using Microsoft.AspNetCore.Mvc.Rendering
+@{
+    ViewData["Title"] = "Request Swap";
+    ViewData["Description"] = "Send a swap request to a SkillSwap teacher.";
+    ViewData["Section"] = "Browse";
+    var mySkills = Model.MySkills
+        .Select(s => new SelectListItem($"{s.Skill.Name} ({s.Level.ToString().ToLower()})", s.SkillId.ToString()));
+}
+<section class="form-page">
+    <div class="card form-card">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a asp-controller="Skills" asp-action="Index">Browse Skills</a><a asp-controller="Skills" asp-action="Details" asp-route-id="@Model.UserSkillId">@Model.SkillName</a><a asp-action="Create" asp-route-id="@Model.UserSkillId" aria-current="page">Request Swap</a>
+        </nav>
+        <h1>Request a swap</h1>
+        <p>You are asking <strong>@Model.TeacherName</strong> to teach you <strong>@Model.SkillName</strong>.</p>
+
+        @if (Model.MySkills.Count == 0)
+        {
+            <!-- A swap needs something to give back -->
+            <div class="form-message error" role="alert">Add at least one skill you can teach before you send a request.</div>
+            <a asp-controller="Skills" asp-action="Mine" class="btn btn-primary btn-block">Go to My Skills</a>
+        }
+        else
+        {
+            <!-- Checked by main.js first, then again by RequestsController -->
+            <form id="swap-form" asp-action="Create" asp-route-id="" method="post" novalidate="novalidate">
+                <partial name="_FormErrors" model='""' />
+                <input type="hidden" asp-for="UserSkillId" />
+
+                <div class="form-group">
+                    <label asp-for="SkillOfferedId">Skill you will teach in return</label>
+                    <select asp-for="SkillOfferedId" asp-items="mySkills" required="required">
+                        <option value="">Choose one of your skills</option>
+                    </select>
+                </div>
+
+                <fieldset>
+                    <legend>Session type</legend>
+                    @if (Model.TeacherMode != SessionMode.InPerson)
+                    {
+                        <label class="checkbox"><input type="radio" asp-for="Mode" value="Online" id="mode-online" /> Online (video call)</label>
+                    }
+                    @if (Model.TeacherMode != SessionMode.Online)
+                    {
+                        <label class="checkbox"><input type="radio" asp-for="Mode" value="InPerson" id="mode-in-person" /> In person</label>
+                    }
+                </fieldset>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label asp-for="Date">Proposed date</label>
+                        <input type="date" asp-for="Date" min="@DateTime.Today.ToString("yyyy-MM-dd")" aria-required="true" />
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="Time">Proposed time</label>
+                        <input type="time" asp-for="Time" asp-format="{0:HH:mm}" aria-required="true" />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Note">Message to @Model.TeacherFirstName</label>
+                    <textarea asp-for="Note" placeholder="Say hello and tell @Model.TeacherFirstName what you hope to learn"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Send request</button>
+            </form>
+        }
+    </div>
+</section>

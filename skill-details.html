@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<!-- Skill Details page: everything about one skill and its teacher -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Skill details: Adobe Photoshop taught by Sara Ali.">
+    <title>Adobe Photoshop with Sara Ali | SkillSwap</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- ===== Site header and main navigation ===== -->
+    <header class="site-header">
+        <div class="container">
+            <a href="index.html" class="logo" aria-label="SkillSwap home">
+                <span class="logo-mark">&#8644;</span>
+                <span>Skill<span>Swap</span></span>
+            </a>
+
+            <!-- Menu button, shown on phones only -->
+            <button class="nav-toggle" type="button" aria-label="Open menu" aria-controls="site-nav" aria-expanded="false">&#9776;</button>
+
+            <nav id="site-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="browse.html" class="active" aria-current="page">Browse Skills</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="messages.html">Messages</a>
+            <a href="profile.html">Profile</a>
+            <a href="admin.html">Admin</a>
+            <a href="login.html" class="btn btn-outline btn-small">Log in</a>
+            <a href="register.html" class="btn btn-primary btn-small">Sign up</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== Page content ===== -->
+    <main>
+        <div class="container section">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="index.html">Home</a><a href="browse.html">Browse Skills</a><a href="skill-details.html" aria-current="page">Adobe Photoshop</a>
+            </nav>
+
+            <div class="details-layout">
+                <!-- Main information about the skill -->
+                <article class="card">
+                    <h1>Adobe Photoshop</h1>
+                    <div class="skill-meta mt-1 mb-2">
+                        <span class="badge">Design</span>
+                        <span class="badge">Advanced</span>
+                        <span class="badge badge-muted">Online</span>
+                    </div>
+
+                    <div class="teacher-box">
+                        <span class="avatar avatar-large" data-color="purple">SA</span>
+                        <div>
+                            <h3><a href="profile.html">Sara Ali</a></h3>
+                            <p class="text-muted">Graphic designer &middot; Cairo</p>
+                            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 4.9 (32 reviews)
+                        </div>
+                    </div>
+
+                    <h2>About this skill</h2>
+                    <p>I have used Photoshop for six years in my work as a graphic designer. In our sessions you will learn the tools step by step and finish each lesson with a real design you can share.</p>
+
+                    <h3 class="mt-2">What you will learn</h3>
+                    <ul class="details-list">
+                        <li>Layers, masks and selections <span>Session 1</span></li>
+                        <li>Photo retouching and colour correction <span>Session 2</span></li>
+                        <li>Text, shapes and social media posts <span>Session 3</span></li>
+                        <li>Exporting files for web and print <span>Session 4</span></li>
+                    </ul>
+
+                    <h3 class="mt-2">Available times</h3>
+                    <div class="availability">
+                        <span class="badge badge-muted">Sun 6&ndash;8 pm</span>
+                        <span class="badge badge-muted">Tue 6&ndash;8 pm</span>
+                        <span class="badge badge-muted">Fri 10 am&ndash;1 pm</span>
+                    </div>
+                </article>
+
+                <!-- Side box with the main action -->
+                <aside class="card side-card">
+                    <h3>Swap with Sara</h3>
+                    <p class="text-muted">Sara wants to learn:</p>
+                    <div class="tag-list">
+                        <span class="badge">Spanish</span>
+                        <span class="badge">Video editing</span>
+                    </div>
+                    <ul class="details-list mt-2">
+                        <li>Session length <span>1 hour</span></li>
+                        <li>Language <span>Arabic, English</span></li>
+                        <li>Sessions completed <span>54</span></li>
+                        <li>Responds within <span>3 hours</span></li>
+                    </ul>
+                    <a href="request-swap.html" class="btn btn-primary btn-block">Request Swap</a>
+                    <a href="messages.html" class="btn btn-outline btn-block">Send a message</a>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===== Site footer ===== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h4>SkillSwap</h4>
+                    <p>Teach what you know, learn what you love. Free skill exchange for everyone.</p>
+                </div>
+                <div>
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="browse.html">Browse Skills</a></li>
+                        <li><a href="register.html">Create account</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Community</h4>
+                    <ul>
+                        <li><a href="index.html#how-it-works">How it works</a></li>
+                        <li><a href="index.html#safety">Safety tips</a></li>
+                        <li><a href="messages.html">Messages</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="footer-bottom">&copy; <span id="year">2026</span> SkillSwap &middot; CNC111 Web Programming Project &middot; E-JUST</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

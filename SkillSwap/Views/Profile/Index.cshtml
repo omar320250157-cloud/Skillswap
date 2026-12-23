@@ -1,0 +1,163 @@
+@model ProfileViewModel
+@using Microsoft.AspNetCore.Mvc.Rendering
+@{
+    var user = Model.User;
+    ViewData["Title"] = user.FullName;
+    ViewData["Description"] = $"SkillSwap profile of {user.FullName}.";
+    ViewData["Section"] = Model.IsMine ? "Profile" : "Browse";
+}
+<div class="container section">
+    <!-- Profile summary -->
+    <section class="card profile-header">
+        <span class="avatar avatar-large" data-color="@user.AvatarColor">@DisplayText.Initials(user.FullName)</span>
+        <div>
+            <h1>@user.FullName</h1>
+            <p class="text-muted">@(user.Headline ?? "SkillSwap member") &#183; @user.City &#183; Member since @DisplayText.MonthYear(user.CreatedAt)</p>
+            @if (user.Role == UserRole.Admin)
+            {
+                <span class="badge">Administrator</span>
+            }
+            else
+            {
+                <span class="badge badge-success">Active member</span>
+            }
+        </div>
+        <div class="profile-stats">
+            <div><strong>@(Model.Reviews.Count > 0 ? DisplayText.Number(Model.AverageRating) : "New")</strong><span>Rating</span></div>
+            <div><strong>@Model.CompletedSessions</strong><span>Sessions</span></div>
+            <div><strong>@Model.Reviews.Count</strong><span>Reviews</span></div>
+        </div>
+    </section>
+
+    <div class="grid grid-2 mt-3">
+        <!-- About and skills -->
+        <section class="card">
+            <h2>About me</h2>
+            <p>@(user.Bio ?? "This member has not written a bio yet.")</p>
+            <h3 class="mt-2">Teaches</h3>
+            <div class="tag-list">
+                @foreach (var item in Model.Teaches)
+                {
+                    <a asp-controller="Skills" asp-action="Details" asp-route-id="@item.Id" class="badge">@item.Skill.Name</a>
+                }
+                @if (Model.Teaches.Count == 0)
+                {
+                    <span class="text-muted">Nothing yet</span>
+                }
+            </div>
+            <h3 class="mt-2">Wants to learn</h3>
+            <div class="tag-list">
+                @foreach (var item in Model.Wants)
+                {
+                    <span class="badge badge-muted">@item.Skill.Name</span>
+                }
+                @if (Model.Wants.Count == 0)
+                {
+                    <span class="text-muted">Nothing yet</span>
+                }
+            </div>
+            @if (Model.IsMine)
+            {
+                <a asp-controller="Skills" asp-action="Mine" class="btn btn-primary mt-3">Edit my skills</a>
+            }
+            else if (Model.Teaches.Count > 0)
+            {
+                <a asp-controller="Requests" asp-action="Create" asp-route-id="@Model.Teaches[0].Id" class="btn btn-primary mt-3">Request Swap: @Model.Teaches[0].Skill.Name</a>
+            }
+        </section>
+
+        <!-- Rating breakdown -->
+        <section class="card">
+            <h2>Ratings</h2>
+            <ul class="rating-bars">
+                @for (var stars = 5; stars >= 1; stars--)
+                {
+                    <li>@stars &#9733; <span class="bar"><span style="width: @Model.Percent(stars)%"></span></span> @Model.StarCounts[stars]</li>
+                }
+            </ul>
+        </section>
+    </div>
+
+    <!-- Reviews from past partners -->
+    <section class="card mt-3">
+        <h2>Reviews</h2>
+        @foreach (var review in Model.Reviews)
+        {
+            <article class="review">
+                <div class="review-head">
+                    <span class="avatar" data-color="@review.Rater.AvatarColor">@DisplayText.Initials(review.Rater.FullName)</span>
+                    <div>
+                        <strong>@review.Rater.FullName</strong> <span class="stars" role="img" aria-label="@review.Stars out of 5">@DisplayText.Stars(review.Stars)</span><br />
+                        <small>@review.Swap &#183; @DisplayText.MonthYear(review.CreatedAt)</small>
+                    </div>
+                </div>
+                @if (review.Text != null)
+                {
+                    <p>@review.Text</p>
+                }
+            </article>
+        }
+        @if (Model.Reviews.Count == 0)
+        {
+            <p class="text-muted">No reviews yet.</p>
+        }
+    </section>
+
+    @if (Model.IsMine)
+    {
+        <!-- Edit my own profile -->
+        <section class="card mt-3" id="edit">
+            <h2>Edit profile</h2>
+            <form id="profile-form" asp-action="Edit" asp-route-id="" method="post" novalidate="novalidate">
+                <partial name="_FormErrors" model='"EditForm"' />
+                <div class="form-row">
+                    <div class="form-group">
+                        <label asp-for="EditForm.FullName">Full name</label>
+                        <input type="text" asp-for="EditForm.FullName" required="required" />
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="EditForm.City">City</label>
+                        <select asp-for="EditForm.City" asp-items="new SelectList(Cities.All)" required="required"></select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label asp-for="EditForm.Headline">Headline</label>
+                        <input type="text" asp-for="EditForm.Headline" placeholder="e.g. Graphic designer" />
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="EditForm.Languages">Languages</label>
+                        <input type="text" asp-for="EditForm.Languages" placeholder="e.g. Arabic, English" />
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label asp-for="EditForm.Bio">About me</label>
+                    <textarea asp-for="EditForm.Bio" placeholder="Tell the community about yourself"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Save profile</button>
+            </form>
+        </section>
+    }
+    else if (Model.IsLoggedIn && user.Role == UserRole.Member)
+    {
+        <!-- Report another member to the administrators -->
+        <section class="card mt-3" id="report">
+            <h2>Report @user.FirstName</h2>
+            <form id="report-form" asp-action="Report" asp-route-id="" method="post" novalidate="novalidate">
+                <partial name="_FormErrors" model='"ReportForm"' />
+                <input type="hidden" asp-for="ReportForm.UserId" />
+                <div class="form-group">
+                    <label asp-for="ReportForm.Reason">Reason</label>
+                    <select asp-for="ReportForm.Reason" asp-items="new SelectList(ReportFormViewModel.Reasons)" required="required">
+                        <option value="">Choose a reason</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label asp-for="ReportForm.Details">What happened?</label>
+                    <textarea asp-for="ReportForm.Details" required="required"></textarea>
+                </div>
+                <button type="submit" class="btn btn-danger">Send report</button>
+            </form>
+        </section>
+    }
+</div>

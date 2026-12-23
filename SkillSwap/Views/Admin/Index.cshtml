@@ -1,0 +1,82 @@
+@model AdminViewModel
+@{
+    ViewData["Title"] = "Admin";
+    ViewData["Description"] = "SkillSwap administration panel.";
+    ViewData["Section"] = "Admin";
+}
+<section class="page-header">
+    <div class="container">
+        <h1>Admin panel</h1>
+        <p>Manage members and handle reports from the community.</p>
+    </div>
+</section>
+
+<div class="container section">
+    <!-- Site numbers -->
+    <div class="grid grid-4">
+        <div class="card stat-card"><strong>@Model.Members</strong><span>Members</span></div>
+        <div class="card stat-card"><strong>@Model.SkillsListed</strong><span>Skills listed</span></div>
+        <div class="card stat-card"><strong>@Model.SessionsToday</strong><span>Sessions today</span></div>
+        <div class="card stat-card"><strong id="open-reports">@Model.OpenReports</strong><span>Open reports</span></div>
+    </div>
+
+    <div class="card mt-3" id="admin-panel" data-tabs="admin">
+        <div class="form-message" role="alert"></div>
+        <div class="tabs" role="tablist">
+            <button type="button" id="users-tab" class="tab-button active" role="tab" aria-selected="true" aria-controls="users" data-target="users">Users</button>
+            <button type="button" id="reports-tab" class="tab-button" role="tab" aria-selected="false" aria-controls="reports" data-target="reports">Reports</button>
+        </div>
+
+        <!-- Users table; the rows are built again by main.js after a search -->
+        <div class="tab-panel active" id="users" role="tabpanel" aria-labelledby="users-tab">
+            <div class="admin-tools">
+                <label for="user-search" class="visually-hidden">Search users</label>
+                <input type="search" id="user-search" placeholder="Search by name or email" data-search-url="@Url.Action("Users")" />
+            </div>
+            <div class="table-wrapper">
+                <table class="data-table" id="users-table" data-toggle-url="@Url.Action("ToggleUser")">
+                    <thead>
+                        <tr><th>Name</th><th>Email</th><th>Joined</th><th>Sessions</th><th>Status</th><th>Action</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var user in Model.Users)
+                        {
+                            var isActive = user.Status == nameof(UserStatus.Active);
+                            <tr data-id="@user.Id">
+                                <td>@user.Name</td>
+                                <td>@user.Email</td>
+                                <td>@user.Joined</td>
+                                <td>@user.Sessions</td>
+                                <td><span class="badge status @(isActive ? "badge-success" : "badge-danger")">@user.Status</span></td>
+                                <td><button type="button" class="btn btn-outline btn-small toggle-user">@(isActive ? "Suspend" : "Restore")</button></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Reports queue -->
+        <div class="tab-panel" id="reports" role="tabpanel" aria-labelledby="reports-tab">
+            @foreach (var report in Model.Reports)
+            {
+                var isOpen = report.Status == ReportStatus.Open;
+                <div class="card report-item mb-2 @(isOpen ? "" : "resolved")">
+                    <div class="panel-header">
+                        <h3>@report.Reason: @report.ReportedUser.FullName</h3>
+                        <span class="badge status @(isOpen ? "badge-warning" : "badge-success")">@report.Status</span>
+                    </div>
+                    <p class="text-muted">Reported by @report.Reporter.FullName &#183; &#8220;@report.Details&#8221;</p>
+                    @if (isOpen)
+                    {
+                        <button type="button" class="btn btn-success btn-small resolve-report" data-action-url="@Url.Action("ResolveReport", new { id = report.Id })">Mark as resolved</button>
+                    }
+                </div>
+            }
+            @if (Model.Reports.Count == 0)
+            {
+                <p class="text-muted">There are no reports.</p>
+            }
+        </div>
+    </div>
+</div>

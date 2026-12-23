@@ -1,0 +1,53 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Sign up";
+    ViewData["Description"] = "Create a free SkillSwap account.";
+}
+<section class="form-page">
+    <div class="card form-card">
+        <h1>Create your account</h1>
+        <p>Join the community and start swapping skills for free.</p>
+
+        <!-- Checked by main.js first, then again by AccountController -->
+        <form id="register-form" asp-action="Register" asp-route-returnUrl="" method="post" novalidate="novalidate">
+            <partial name="_FormErrors" model='""' />
+            <input type="hidden" asp-for="ReturnUrl" />
+
+            <div class="form-group">
+                <label asp-for="FullName">Full name</label>
+                <input type="text" asp-for="FullName" autocomplete="name" placeholder="Your name" required="required" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Email">Email address</label>
+                <input type="email" asp-for="Email" autocomplete="email" placeholder="you@@example.com" required="required" />
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label asp-for="Password">Password</label>
+                    <input type="password" asp-for="Password" autocomplete="new-password" placeholder="8+ characters" minlength="8" required="required" />
+                </div>
+                <div class="form-group">
+                    <label asp-for="Confirm">Confirm password</label>
+                    <input type="password" asp-for="Confirm" autocomplete="new-password" placeholder="Repeat password" required="required" />
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="City">City</label>
+                <select asp-for="City" asp-items="new SelectList(Cities.All)" required="required">
+                    <option value="">Choose your city</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="checkbox"><input asp-for="Terms" /> I agree to the community guidelines</label>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Create account</button>
+        </form>
+
+        <p class="form-footer">Already a member? <a asp-action="Login" asp-route-returnUrl="@Model.ReturnUrl">Log in</a></p>
+    </div>
+</section>

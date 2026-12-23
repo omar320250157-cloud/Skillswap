@@ -1,0 +1,114 @@
+@model MySkillsViewModel
+@using Microsoft.AspNetCore.Mvc.Rendering
+@{
+    ViewData["Title"] = "My Skills";
+    ViewData["Description"] = "Manage the skills you teach and want to learn.";
+    ViewData["Section"] = "Dashboard";
+}
+<div class="container dashboard-layout">
+    <partial name="_Sidebar" model='"My Skills"' />
+
+    <section>
+        <div class="panel-header">
+            <h1>My Skills</h1>
+        </div>
+
+        <!-- Lists of skills offered and wanted -->
+        <div class="grid grid-2 skill-columns" id="my-skills" data-remove-url="@Url.Action("Remove")">
+            <div class="card">
+                <h2>Skills I can teach</h2>
+                <ul class="skill-tag-list" id="offer-list">
+                    @foreach (var item in Model.Offered)
+                    {
+                        <li data-id="@item.Id"><span>@item.Skill.Name <span class="badge">@item.Level</span></span><button type="button" class="remove-skill">Remove</button></li>
+                    }
+                </ul>
+            </div>
+            <div class="card">
+                <h2>Skills I want to learn</h2>
+                <ul class="skill-tag-list" id="want-list">
+                    @foreach (var item in Model.Wanted)
+                    {
+                        <li data-id="@item.Id"><span>@item.Skill.Name <span class="badge">@item.Level</span></span><button type="button" class="remove-skill">Remove</button></li>
+                    }
+                </ul>
+            </div>
+        </div>
+
+        <!-- Add a new skill (sent with fetch) -->
+        <div class="card mt-3">
+            <h2>Add a skill</h2>
+            <form id="add-skill-form" asp-action="Add" method="post" novalidate="novalidate">
+                <div class="form-message" role="alert"></div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="Name">Skill name</label>
+                        <!-- The suggestions are loaded as XML by main.js -->
+                        <input type="text" id="Name" name="Name" list="skill-names" maxlength="60" autocomplete="off" placeholder="e.g. Photography" />
+                        <datalist id="skill-names" data-catalog-url="@Url.Action("Catalog")"></datalist>
+                    </div>
+                    <div class="form-group">
+                        <label for="Type">I want to</label>
+                        <select id="Type" name="Type">
+                            <option value="Offer">Teach this skill</option>
+                            <option value="Want">Learn this skill</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="Level">My level</label>
+                        <select id="Level" name="Level">
+                            @foreach (var level in Enum.GetNames<SkillLevel>())
+                            {
+                                <option>@level</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="Category">Category</label>
+                        <select id="Category" name="Category">
+                            @foreach (var category in Enum.GetNames<SkillCategory>())
+                            {
+                                <option>@category</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Shown on the skill card and details page; hidden for a skill to learn -->
+                <div id="offer-fields">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="Mode">Session type</label>
+                            <select id="Mode" name="Mode">
+                                <option value="Both">Online or in person</option>
+                                <option value="Online">Online</option>
+                                <option value="InPerson">In person</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="Summary">Short summary (optional)</label>
+                            <input type="text" id="Summary" name="Summary" maxlength="160" placeholder="One line for the skill card" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="Description">Description (optional)</label>
+                        <textarea id="Description" name="Description" maxlength="1000" placeholder="How do you teach this skill?"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="Lessons">Lessons, one per line (optional)</label>
+                            <textarea id="Lessons" name="Lessons" maxlength="600"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="AvailableTimes">Available times, one per line (optional)</label>
+                            <textarea id="AvailableTimes" name="AvailableTimes" maxlength="300"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Add skill</button>
+            </form>
+        </div>
+    </section>
+</div>
